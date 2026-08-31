@@ -1262,6 +1262,9 @@
         "Game Arena FAQ": "游戏竞技场常见问题",
         "Kaggle Game Arena FAQ": "Kaggle 游戏竞技场常见问题",
         "Collaborators (3)": "协作者（3）",
+
+        // ===== 拆分节点词条：React 把 "0 Active Events" 拆成 "0" + "Active Events"（Playwright 实测）=====
+        "Active Events": "进行中的事件",
       },
             regexp: [
         // 动态时间：X ago / X to go / 缩写时间
