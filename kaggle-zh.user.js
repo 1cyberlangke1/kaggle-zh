@@ -1188,6 +1188,16 @@
         "We can't find that page.": "我们找不到该页面。",
         "You can search Kaggle above or": "你可以搜索上方的 Kaggle 或",
         "visit our homepage": "访问我们的首页",
+
+        // ===== 全站扫描：数据集建议 / API 提示 / 课程描述 / 比赛横幅 / 用户主页（Playwright 实测残留）=====
+        "Suggestions (0)": "建议（0）",
+        "set up your API keys.": "设置你的 API 密钥。",
+        "We pare down complex topics to their key practical components, so you gain usable skills in a few hours (instead of weeks or months).": "我们将复杂主题精简为关键实用组件，让你在几小时（而非数周或数月）内掌握可用技能。",
+        "The world's most important AI problems, open to anyone. Compete alongside millions of builders and researchers to advance the state of the art. Find help in the": "世界上最重要的 AI 问题，向所有人开放。与数百万建设者和研究者一起竞赛，推动技术前沿。在以下位置寻找帮助",
+        "· last seen": "· 最后在线",
+        "8.00 or higher": "8.00 或更高",
+        "9.00 or higher": "9.00 或更高",
+        "Scientific and scholarly challenges": "科学与学术挑战",
       },
             regexp: [
         // 动态时间：X ago / X to go / 缩写时间
