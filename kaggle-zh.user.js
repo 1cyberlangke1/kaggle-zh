@@ -1158,6 +1158,36 @@
 
         // ===== 排行榜页描述文本 =====
         "This live leaderboard shows the absolute best data scientists on Kaggle. Each category on Kaggle has its own leaderboard and point system. A Kaggler must be an Expert tier or higher to be ranked for that category": "这个实时排行榜展示 Kaggle 上最顶尖的数据科学家。Kaggle 的每个类别都有自己的排行榜和积分系统。Kaggler 必须达到专家或更高等级才能在该类别中排名。",
+
+        // ===== /settings 账户页：成就公开显示 / 关联账户描述（Playwright 实测残留）=====
+        "Display your Kaggle Tier, Medals and Ranking publicly": "公开显示你的 Kaggle 等级、奖牌和排名",
+        "Linked accounts allow you to access Google Cloud and GitHub services in Notebooks.": "关联账户允许你在笔记本中访问 Google Cloud 和 GitHub 服务。",
+        "You can link your GitHub account from the Kaggle notebook editor. Click on File": "你可以从 Kaggle 笔记本编辑器关联你的 GitHub 账户。点击文件",
+        "GitHub. Then, you can check the \"Include Private Repositories\" checkbox to link your GitHub account.": "GitHub。然后，勾选\"包含私有仓库\"复选框以关联你的 GitHub 账户。",
+        "If you do not have Google Cloud services enabled for your Google account, please": "如果你的 Google 账户未启用 Google Cloud 服务，请",
+        "to get help setting it up.": "以获取设置帮助。",
+        "Google Cloud Services under the top menu. Then, follow the instructions in the modal to link your Google Cloud account to Kaggle.": "顶部菜单下的 Google Cloud 服务。然后，按照弹窗中的说明将你的 Google Cloud 账户关联到 Kaggle。",
+        "To get started with Google Cloud Services, open a Kaggle notebook in the editor and click on Add-ons": "要开始使用 Google Cloud 服务，请在编辑器中打开 Kaggle 笔记本并点击附加组件",
+
+        // ===== /settings 账户页：笔记本编辑偏好描述 =====
+        "Upvote a Notebook when you copy and edit": "复制和编辑时赞同笔记本",
+        "See upvote reminders when you copy and edit a Notebook": "复制和编辑笔记本时显示赞同提醒",
+        "When you copy and edit someone else's Notebook, if you haven't already upvoted the Notebook, it will be upvoted automatically. When an upvote is given this way, we will remind you the first time you edit your copied version of the Notebook.": "当你复制和编辑他人的笔记本时，如果你尚未赞同该笔记本，它会自动被赞同。当以这种方式给出赞同后，我们会在你第一次编辑副本时提醒你。",
+
+        // ===== /settings/api API 页：令牌推荐 / 版本描述 =====
+        "API Tokens (Recommended)": "API 令牌（推荐）",
+        "(>= 1.8.0) or": "（>= 1.8.0）或",
+        "file with your new credentials. This": "包含你新凭据的文件。这",
+
+        // ===== /settings/notifications 通知页：剩余开关描述 =====
+        "Allow Kaggle users to email me via profile link": "允许 Kaggle 用户通过个人资料链接给我发邮件",
+        "Notifications when someone invites you to join a group": "有人邀请你加入群组时通知",
+        "Notifications when you receive a medal, receive a badge or are promoted on Kaggle's progression system.": "当你获得奖牌、徽章或在 Kaggle 的晋级系统中晋升时通知。",
+
+        // ===== /leaderboard 排行榜页：404 提示（Playwright 实测残留）=====
+        "We can't find that page.": "我们找不到该页面。",
+        "You can search Kaggle above or": "你可以搜索上方的 Kaggle 或",
+        "visit our homepage": "访问我们的首页",
       },
             regexp: [
         // 动态时间：X ago / X to go / 缩写时间
