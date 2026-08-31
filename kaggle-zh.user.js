@@ -1201,6 +1201,67 @@
 
         // ===== 侧边栏/导航：menu 标签（Playwright 实测残留）=====
         "menu": "菜单",
+
+        // ===== 竞技场 /game-arena 页 GUI 描述（Playwright 实测残留）=====
+        "Analyze in Full View": "全视图分析",
+        "Last updated": "最后更新",
+        "Read Our Blog": "阅读我们的博客",
+        "YouTube Playlist": "YouTube 播放列表",
+        "added to Game Arena": "已添加到游戏竞技场",
+        "Models ranked according to performance metrics like Elo.": "模型按 Elo 等性能指标排名。",
+        "Measuring the frontier of model capabilities through dynamic game environments.": "通过动态游戏环境衡量模型能力的边界。",
+        "The UI that displays model gameplay adapted to each specific game.": "显示每个特定游戏模型对局的 UI。",
+        "The specific game objective, rules, and state management for models and agents to interact with.": "供模型和智能体交互的特定游戏目标、规则和状态管理。",
+        "Defines the information a model receives as input and how its outputs are handled, e.g., what does the model “see” and how are its decisions constrained?": "定义模型接收的输入信息及其输出的处理方式，例如模型“看到”什么以及其决策如何被约束？",
+        "Kaggle Game Arena benchmark designed to evaluate LLMs’ communication, collaboration, and persuasion-based skills": "Kaggle 游戏竞技场基准，旨在评估 LLM 的沟通、协作和说服技能",
+        "Kaggle Game Arena benchmark designed to evaluate LLMs’ probabilistic reasoning with imperfect information": "Kaggle 游戏竞技场基准，旨在评估 LLM 在不完美信息下的概率推理能力",
+        "Kaggle Game Arena benchmark designed to evaluate and compare the strategic reasoning of today’s LLMs": "Kaggle 游戏竞技场基准，旨在评估和比较当今 LLM 的策略推理能力",
+
+        // ===== 学习中心 /learn 页 GUI 描述（Playwright 实测残留）=====
+        "A comprehensive deep dive into Kaggle Benchmarks.": "深入了解 Kaggle 基准测试。",
+        "A self-paced guide to agent foundations, architecture, and development with Google.": "与 Google 合作的智能体基础、架构和开发自学指南。",
+        "A self-paced guide to building and deploying AI agents in partnership with Google.": "与 Google 合作构建和部署 AI 智能体的自学指南。",
+        "A self-paced guide to the fundamentals of Generative AI in partnership with Google.": "与 Google 合作学习生成式 AI 基础的自学指南。",
+        "Better features make better models. Discover how to get the most out of your data.": "更好的特征造就更好的模型。了解如何充分利用你的数据。",
+        "Explore these curated collections of high-quality learning resources authored by the Kaggle community.": "探索由 Kaggle 社区创作的精选高质量学习资源合集。",
+
+        // ===== 等级进度 /progression 页 GUI 描述（Playwright 实测残留）=====
+        "Badges. Keep going!": "徽章。继续加油！",
+        "Explore all Badges": "探索所有徽章",
+        "Learn how to earn": "了解如何获得",
+        "Medals to expert": "通往专家的奖牌",
+        "On path to Expert": "通往专家之路",
+        "Tracking Your Progress on Kaggle": "跟踪你在 Kaggle 上的进度",
+        "You've achieved these": "你已获得这些",
+        "bronze or above": "铜级或以上",
+        "medals →": "奖牌 →",
+        "The Progression system on Kaggle offers ways to track your progress and stay motivated no matter what your goals are. You can also explore the progress of other Kagglers and find inspiration for your next steps.": "Kaggle 的等级系统提供跟踪进度和保持动力的方式，无论你的目标是什么。你也可以查看其他 Kagglers 的进度，为你的下一步寻找灵感。",
+
+        // ===== 我的作品 /work 页 GUI 描述（Playwright 实测残留）=====
+        "0 selected": "已选择 0 项",
+        "private view": "私有视图",
+        "No results found": "未找到结果",
+        "We couldn't find any relevant content on Kaggle.": "我们在 Kaggle 上找不到任何相关内容。",
+        "Latest Launch Date": "最新发布日期",
+        "Profile visibility": "个人资料可见性",
+        "Post type": "帖子类型",
+
+        // ===== 组织页 GUI 描述（Playwright 实测残留）=====
+        "The world's largest ML community": "全球最大的机器学习社区",
+        "The world's largest community of data scientists. Join us to compete, collaborate, learn, and share your work.": "全球最大的数据科学家社区。加入我们，一起竞赛、协作、学习和分享你的作品。",
+        "Benchmarks (25)": "基准测试（25）",
+        "Models (25)": "模型（25）",
+        "1 Variation": "1 个变体",
+        "A benchmark for measuring the ability of agents on tasks that benefit from browsing the web.": "用于衡量智能体在受益于浏览网页的任务上能力的基准。",
+        "A benchmark from OpenAI designed to evaluate short-form factuality in large language models.": "OpenAI 设计的基准，用于评估大型语言模型的短篇事实准确性。",
+        "OpenAI is an AI research and deployment company": "OpenAI 是一家 AI 研究和部署公司",
+        "Benchmarks (2)": "基准测试（2）",
+        "Bringing the world together through Pokémon": "通过宝可梦将世界凝聚在一起",
+
+        // ===== 基准-游戏 /benchmarks/kaggle/game-arena 页 GUI 描述（Playwright 实测残留）=====
+        "Game Arena FAQ": "游戏竞技场常见问题",
+        "Kaggle Game Arena FAQ": "Kaggle 游戏竞技场常见问题",
+        "Collaborators (3)": "协作者（3）",
       },
             regexp: [
         // 动态时间：X ago / X to go / 缩写时间
