@@ -1341,6 +1341,187 @@
         "Introducing Community Hackathons": "介绍社区黑客松",
         "Competition Options": "比赛选项",
         Kudos: "赞赏",
+        // ===== /community-guidelines 页 GUI 词条（Playwright 实测标题/按钮/链接）=====
+        "Kaggle Community Guidelines": "Kaggle 社区指南",
+        "General Guidelines": "一般指南",
+        "Unacceptable Conduct": "不可接受的行为",
+        "Enforcement and Reporting": "执行与举报",
+        Recommendations: "建议",
+        "Self Promotion": "自我推广",
+        "Synthetic Dataset Etiquette": "合成数据集礼仪",
+        "Discussion Posts": "讨论帖",
+        "Competition Solution Writeups or Guides": "比赛解决方案解析或指南",
+        "Models, Datasets and Notebooks": "模型、数据集和笔记本",
+        "AI-generated content": "AI 生成内容",
+        Ban: "封禁",
+        Suspension: "停用",
+        Warning: "警告",
+        "Previous Version": "上一版本",
+        "contact page": "联系页面",
+        "report it": "举报它",
+        "reporting inappropriate content": "举报不当内容",
+        "Learn more about the European Union’s DSA": "了解更多关于欧盟 DSA",
+        // ===== /community-guidelines 正文条文（Playwright 实测残留）=====
+        // 一般准则
+        "Be patient. Be friendly.": "保持耐心，友善待人。",
+        "Bigotry is not allowed.": "不允许偏执行为。",
+        "Harassment and threats are unacceptable.": "骚扰和威胁是不可接受的。",
+        "Discuss and respect ideas. Don’t make it personal.":
+          "讨论并尊重观点，不要针对个人。",
+        "Keep it professional.": "保持专业。",
+        "Don’t try to manipulate the progression system.":
+          "不要试图操纵等级系统。",
+        // 发帖准则
+        "Aligns with the purpose of the forum you are posting in":
+          "符合你发帖所在论坛的目的",
+        "Is not plagiarized and includes citations to any references used":
+          "不是抄袭的，并包含对所使用参考的引用",
+        "Is written and assembled by you": "由你编写和整理",
+        "Is on-topic and offers genuine value to other Kagglers (i.e. spam of any kind is not allowed)":
+          "主题相关并对其他 Kaggle 用户有真正的价值（即不允许任何形式的垃圾信息）",
+        "Is not highly similar to an existing post": "与现有帖子不高度相似",
+        "Guidelines for on-topic and relevant content":
+          "关于主题相关内容的准则",
+        "It is appropriate to share lists, articles, how-tos, industry advice, etc. in the forums, so long as your post:":
+          "在论坛中分享列表、文章、操作指南、行业建议等是合适的，只要你的帖子：",
+        "In any other way violate the Community Guidelines":
+          "以任何其他方式违反社区准则",
+        // 自我推广
+        "Creating a public portfolio of one’s own work":
+          "创建自己作品的公开作品集",
+        "Publishing assets associated with a research publication":
+          "发布与研究出版物相关的资产",
+        "Serving as educational content for data science, AI, and ML learners":
+          "作为数据科学、AI 和 ML 学习者的教育内容",
+        "Sharing new and innovative works for the community to explore and use":
+          "分享新颖创新的作品供社区探索和使用",
+        "Spelling and grammar checks and/or edits":
+          "拼写和语法检查及/或编辑",
+        "Translating original content to another language":
+          "将原始内容翻译成另一种语言",
+        "Posts in the Accomplishments forums": "成就论坛中的帖子",
+        "There are a few exceptions where linking to your own content is allowed:":
+          "有少数例外允许链接到自己的内容：",
+        // 讨论帖 / 模型数据集笔记本
+        "Attaching unused and/or unrelated datasets or models to your notebook is not allowed.":
+          "不允许在笔记本中附加未使用和/或不相关的数据集或模型。",
+        "Contain spam of any kind": "包含任何形式的垃圾信息",
+        "Misrepresent or violate the license or other terms of use of their source":
+          "歪曲或违反其来源的许可或其他使用条款",
+        "Models, datasets, and notebooks shared on Kaggle should not:":
+          "在 Kaggle 上共享的模型、数据集和笔记本不应该：",
+        "If a model, dataset, or notebook doesn’t meet at least one of these criteria, it may not be on-topic.":
+          "如果模型、数据集或笔记本不满足这些标准中的至少一项，就可能不相关。",
+        "Be plagiarized": "被抄袭",
+        // 执行与举报
+        "Each user may submit one report per issue. Duplicate or repeat reports will be rejected.":
+          "每个问题每位用户可提交一份举报。重复举报将被拒绝。",
+        "If you find content that you think violates applicable local law,":
+          "如果你发现你认为违反适用当地法律的内容，",
+        "Remove or limit the visibility of the material":
+          "删除或限制该材料的可见性",
+        "Report illegal materials to appropriate law enforcement authorities":
+          "向相应的执法机构举报非法材料",
+        "Temporarily or permanently suspend your access to Kaggle.com":
+          "暂时或永久暂停你对 Kaggle.com 的访问",
+        "Have a question? Reach out to Kaggle through the":
+          "有疑问？通过以下方式联系 Kaggle",
+        "These guidelines apply to all user communication on":
+          "这些准则适用于所有用户的沟通，",
+        // 建议
+        "We display dataset and model recommendations to help you find quality resources for your next real-world ML project. Kaggle selects these recommendations based":
+          "我们展示数据集和模型推荐，帮助您为下一个真实世界的 ML 项目找到优质资源。Kaggle 根据以下条件选择这些推荐",
+        "Recommendations are built on the simple principle of reflecting community interest in a particular dataset or model. In general, we analyze in a certain moment":
+          "推荐建立在反映社区对特定数据集或模型兴趣的简单原则之上。一般来说，我们在某个时刻分析",
+        // 其他
+        "Discord community": "Discord 社区",
+        "Updated March 4, 2026 |": "更新于 2026 年 3 月 4 日 |",
+        "Instead of ...": "而不是 ...",
+        "Try ...": "尝试 ...",
+        "Follows the AI-generated content guidelines below:":
+          "遵循下面的 AI 生成内容指南：",
+        "Building solutions to Competitions using libraries and tools designed for modeling, data processing, and coding tasks respectively":
+          "分别使用建模、数据处理和编码任务设计的库和工具构建比赛解决方案",
+        // ===== /community-guidelines 长段落正文（Playwright 实测完整文本节点）=====
+        // 引言
+        "Kaggle’s community is made up of data scientists and machine learners from all over the world with a variety of skills and backgrounds. We strongly believe that our community and the future of the field are brighter when we embrace differences.":
+          "Kaggle 社区由来自世界各地的数据科学家和机器学习者组成，拥有各种技能和背景。我们坚信，拥抱差异能让我们的社区和领域拥有更光明的未来。",
+        "To help ensure that anyone in the world who loves working with data feels equally welcome to participate, we have created the community guidelines below. Our expectation is that all members of the Kaggle community will uphold these guidelines and contribute to their enforcement by":
+          "为确保世界上任何热爱处理数据的人都能同样受欢迎地参与，我们制定了以下社区准则。我们期望所有 Kaggle 社区成员都遵守这些准则，并协助执行",
+        ", including Discussions, Notebooks, Datasets, etc. whether private or public.":
+          "，包括讨论、笔记本、数据集等，无论私有还是公开。",
+        // 一般准则
+        "Nuance is easily lost when communicating online especially when many people are not using their first language. Instead of making assumptions, stay calm and ask clarifying questions. If you feel you can’t be patient or friendly, take a step back and respond later.":
+          "在线交流时细微差别很容易丢失，尤其是当许多人不用母语时。与其妄下结论，不如保持冷静并提出澄清性问题。如果你感到无法保持耐心或友善，先退一步，稍后再回应。",
+        "We’re all here to learn and share ideas. When you have critical feedback, focus on the ideas that others are sharing, not the person.":
+          "我们相聚于此，是为了学习和分享想法。当你提出批评性反馈时，请关注他人分享的想法，而非针对个人。",
+        "Low-level harassment is still harassment. Even minor or subtle put downs set a negative tone in our community that will alienate others.":
+          "低级别的骚扰也是骚扰。即使是轻微或隐晦的贬低，也会在我们的社区中营造负面氛围，使他人疏远。",
+        "We strive to be a community that welcomes and supports people of all backgrounds and identities. This includes, but is not limited to, members of any race, ethnicity, culture, national origin, color, immigration status, social and economic class, educational level, sex, sexual orientation, gender identity and expression, age, size, family status, political belief, religion, and mental and physical ability.":
+          "我们致力于成为一个欢迎并支持所有背景和身份人士的社区。这包括但不限于任何种族、族裔、文化、国籍、肤色、移民身份、社会经济阶层、教育水平、性别、性取向、性别认同与表达、年龄、体型、家庭状况、政治信仰、宗教以及身心能力。",
+        "Kaggle is a professional community of data scientists and machine learners; NSFW and other inappropriate content does not have a home here and will be removed. This includes spam and deceptive content or practices, misinformation, sensitive and/or sexually explicit content, violent or dangerous content or practices, and content that violates the intellectual property rights of Kaggle or others.":
+          "Kaggle 是数据科学家和机器学习者的专业社区；NSFW 及其他不当内容在此没有立足之地，将被移除。这包括垃圾信息和欺骗性内容或行为、虚假信息、敏感和/或色情内容、暴力或危险内容或行为，以及侵犯 Kaggle 或他人知识产权的行为。",
+        "Progression manipulation includes any behaviors that intend to game Kaggle’s reputation system. They harm the fairness and quality of the community and are forbidden on our platform. Off-topic self promotion, upvote collusion, plagiarism, and cheating are some (but not all) examples of progression manipulation.":
+          "等级操纵包括任何意图操纵 Kaggle 声誉系统的行为。它们损害社区的公平性和质量，在我们的平台上是被禁止的。与主题无关的自我推广、投票串通、抄袭和作弊是等级操纵的一些（但并非全部）例子。",
+        // 自我推广
+        "Self promotion on Kaggle refers to linking to your own work (profile, notebooks, datasets, models, etc.) as well as asking users to visit or upvote your work. Self promotion is considered a type of spam and is generally not allowed on Kaggle. Sharing self-promoting posts in forums or in comments may result in the removal of that content and a warning may be issued to the author.":
+          "Kaggle 上的自我推广指链接到自己的作品（个人资料、笔记本、数据集、模型等）以及请用户访问或投票你的作品。自我推广被视为一种垃圾信息，通常不允许在 Kaggle 上进行。在论坛或评论中分享自我推广帖可能导致该内容被移除，并可能对作者发出警告。",
+        "Places where the content is clearly on-topic (examples include: a direct response to a user asking a question that your notebook solves, a product feedback post about an issue, etc.)":
+          "内容明确相关的地方（示例包括：直接回应用户提出你笔记本能解决的问题、关于某个问题的产品反馈帖等）",
+        "Requesting upvotes or suggesting that other users should view or “check out” your work when posted as a comment or off-topic post is not allowed. Comments or posts of this nature may be removed and a warning may be issued to the author.":
+          "以评论或与主题无关的帖子形式请求投票或建议其他用户查看或“看看”你的作品是不允许的。此类评论或帖子可能被移除，并可能对作者发出警告。",
+        // 讨论帖 / AI 内容
+        "Does not include job inquiries or resumes (if you’re looking for a data science job, we recommend joining our official":
+          "不包括求职询问或简历（如果你在找数据科学工作，我们建议加入我们的官方",
+        ", which features two channels dedicated to job leads)":
+          "，其中有两个专门用于求职线索的频道）",
+        "The discussion forums are primarily a place for our community to connect, learn from each other, and get answers to specific questions. When AI tools are used to create content that is incorrect, off topic or spammy, it harms our community and makes our discussion forums a less useful place for everyone. In order to preserve the purpose of our community, we must insist that generative models and other AI tools only be used for discussion posts and comments in the following capacities:":
+          "讨论论坛主要是我们社区联系、相互学习并获得具体问题解答的地方。当 AI 工具被用于创建不正确、离题或垃圾信息内容时，会损害我们的社区，使我们的讨论论坛对每个人都不再那么有用。为了维护我们社区的目的，我们必须坚持生成式模型和其他 AI 工具仅用于以下用途的讨论帖和评论：",
+        // 模型 / 数据集 / 笔记本
+        "Kaggle provides a platform for the community to do and share work related to data science, AI, and machine learning. Models, datasets, and notebooks publicly shared on Kaggle should be primarily useful in this context for:":
+          "Kaggle 为社区提供了一个从事和分享数据科学、AI 和机器学习相关工作的平台。在 Kaggle 上公开共享的模型、数据集和笔记本应主要对以下方面有用：",
+        "Transparency is essential when sharing artificially generated data. When uploading partially or fully synthetic data to Kaggle, users should apply the “Synthetic” tag. Failure to tag synthetic datasets may result in content removal and a formal warning may be issued to the author.":
+          "分享人工生成数据时透明至关重要。向 Kaggle 上传部分或全合成数据时，用户应应用“合成”标签。未对合成数据集打标签可能导致内容被移除，并可能对作者发出正式警告。",
+        "Unless they contain significant additions of your own work, notebooks that have been forked or copied from another user should not be shared publicly, as this constitutes plagiarism. Any plagiarized notebooks should be reported.":
+          "除非包含你自己作品的重大补充，否则从其他用户分叉或复制的笔记本不应公开共享，因为这会构成抄袭。任何抄袭的笔记本都应被举报。",
+        "Users who perform unsolicited additions of collaborators to notebooks, datasets, or models may be issued a warning and the content may be removed. If you wish to add another user as a collaborator on your notebook, dataset, or model please only do so with their permission.":
+          "未经请求向笔记本、数据集或模型添加协作者的用户可能被发出警告，内容可能被移除。如果你想在笔记本、数据集或模型上添加其他用户为协作者，请仅在其许可下进行。",
+        // 执行与举报
+        "These Community Guidelines describe our policies around acceptable use of Kaggle, and outline what type of content isn’t allowed on kaggle.com. The Guidelines are designed to ensure a safe and positive experience for our users, and abide by applicable laws.This section provides additional information on how we identify problematic content and enforce these guidelines.":
+          "这些社区准则描述了我们对 Kaggle 可接受使用的政策，并概述了 kaggle.com 上不允许的内容类型。这些准则旨在确保我们用户安全积极的体验，并遵守适用法律。本节提供有关我们如何识别问题内容并执行这些准则的更多信息。",
+        "We use a combination of people and machine learning to detect and review problematic content. The Kaggle community also plays an important role in reporting content they think is inappropriate.":
+          "我们结合人力和机器学习来检测和审查问题内容。Kaggle 社区在举报他们认为不当的内容方面也发挥着重要作用。",
+        "If you see something that you feel violates these guidelines please bring it to our attention using the report option on comment and discussion topics, user profiles, datasets, models or notebooks.":
+          "如果你看到认为违反这些准则的内容，请通过评论和讨论主题、用户资料、数据集、模型或笔记本上的举报选项让我们注意。",
+        "We consider various information when determining whether content violates our Community Guidelines, such as the content itself, information about the author (including past history of policy violations), and other information provided through reporting mechanisms. Machine learning systems also help us identify and remove spam automatically.":
+          "在确定内容是否违反我们的社区准则时，我们会考虑各种信息，例如内容本身、作者信息（包括过去的违规历史）以及通过举报机制提供的其他信息。机器学习系统也帮助我们自动识别和移除垃圾信息。",
+        "We take action on content that violates our policies and is harmful to the Kaggle community. If your account or content are found to be in violation, we may:":
+          "我们对违反政策且对 Kaggle 社区有害的内容采取行动。如果发现你的账户或内容违规，我们可能会：",
+        "If content is removed or restricted from Kaggle, it is removed or restricted globally by default. Egregious violations of our policies may result in more significant enforcement repercussions, including but not limited to an immediate ban and escalation to law enforcement authorities.":
+          "如果内容从 Kaggle 被移除或限制，默认情况下会在全球范围内移除或限制。严重违反我们的政策可能导致更重大的执行后果，包括但不限于立即封禁和升级至执法机构。",
+        "If your content or account was actioned against, you will receive a notification about the type of enforcement and the reasoning for the enforcement action. The notification will also contain information about steps you can take to appeal our decision if you believe it was a mistake. If you submit an appeal, we’ll ask you to identify what you would like to appeal and why. We encourage you to provide information to support your appeal. Each user may submit one appeal per issue. Duplicate or repeat appeals will be rejected. Once we’ve reviewed your appeal, we’ll communicate the outcome to you. If we agree with your appeal, we’ll take appropriate action to reverse our prior decision.":
+          "如果你的内容或账户受到处理，你将收到一封通知，说明执行类型和执行行动的理由。通知还将包含如果你认为我们是误判时可以采取的申诉步骤信息。如果你提交申诉，我们会要求你说明你想申诉什么以及原因。我们鼓励你提供支持申诉的信息。每个问题每位用户可提交一次申诉。重复申诉将被拒绝。一旦我们审查了你的申诉，我们会将结果告知你。如果我们同意你的申诉，我们会采取适当行动撤销之前决定。",
+        "Appeals may not be available in all circumstances (e.g., certain court ordered removals). You should receive more information about your appeals options in the notification we send to you about your content or account. You can also find information about our appeals process by visiting our":
+          "申诉并非在所有情况下都可用（例如某些法院命令的移除）。你应在我们发送给你的关于内容或账户的通知中收到有关申诉选项的更多信息。你也可以通过访问我们的",
+        "The Kaggle team determines whether content is appropriate and we will make a decision internally. We take repeat violations of our policies seriously and continue to expand a strike system for repeat offenders. If we’ve found a violation of our community guidelines, repercussions may include (but are not limited to):":
+          "Kaggle 团队决定内容是否适当，我们将内部做出决定。我们严肃对待屡次违规，并继续扩大针对惯犯的记分系统。如果我们发现违反社区准则，后果可能包括（但不限于）：",
+        // 警告 / 停用 / 封禁
+        "A warning will be issued as a courtesy to any user who violates Kaggle's community guidelines and may be supplemented with the removal of content associated with the violation. Examples of behavior warranting a warning include but are not limited to upvote begging, spam posting, plagiarism and attempts to manipulate Kaggle's progression system.":
+          "警告将作为善意发给任何违反 Kaggle 社区准则的用户，并可能伴随移除违规相关内容。应予警告的行为示例包括但不限于乞求投票、垃圾发帖、抄袭和试图操纵 Kaggle 等级系统。",
+        "If more than one warning is issued for the same behavior, your account may be suspended. A user's access to Kaggle will be revoked for a predetermined period of time, depending on the offense. Please note: we reserve the right to suspend your account without warning in more severe cases.":
+          "如果同一行为被发出多次警告，你的账户可能被停用。用户对 Kaggle 的访问将被撤销一段预设时间，具体取决于违规程度。请注意：在更严重的情况下，我们保留不经警告停用你账户的权利。",
+        "Bans may be issued in cases where a user continues to participate in a behavior for which they have previously been issued a suspension. For example, if your account is suspended for upvote begging, and you continue to request upvotes from other users once the suspension has been lifted, you may be banned. Additionally, immediate account bans may be issued to those who create duplicate accounts, share NSFW content, have usernames containing offensive language, post excessive spam or abuse kernel resources such as free storage.":
+          "在用户持续参与此前已受停用处罚的行为时，可能会发出封禁。例如，如果你的账户因乞求投票而被停用，而你在停用解除后继续向其他用户请求投票，你可能会被封禁。此外，对于创建重复账户、分享 NSFW 内容、用户名含攻击性语言、发布过多垃圾信息或滥用免费存储等内核资源的用户，可能立即发出账户封禁。",
+        // DSA
+        "If you’re covered by the European Union’s Digital Services Act (“DSA”), the option to refer your complaint to a certified out-of-court dispute settlement body may also be available to you.":
+          "如果你受欧盟《数字服务法》（“DSA”）保护，你可能还可以选择将投诉提交给经认证的庭外争议解决机构。",
+        ". If you have legal questions or wish to examine other remedies that may be available to you, including the option of referring this matter to a court, you may wish to speak to your own lawyer.":
+          "。如果你有法律问题或希望了解可能可用的其他救济措施，包括将此事项提交法院的选项，你可能想咨询自己的律师。",
+        // 建议
+        "We display dataset and model recommendations to help you find quality resources for your next real-world ML project. Kaggle selects these recommendations based on several indicia of popularity (e.g., date of upload, number of downloads). To determine what’s trending, we analyze aggregated signals such as clicks and downloads of a particular dataset or model. These signals do not personally identify our users. Based on these signals we are able to display the general interest in a dataset or model. These recommendations are not personalized to our users.":
+          "我们展示数据集和模型推荐，帮助你为下一个真实世界的机器学习项目找到优质资源。Kaggle 根据若干受欢迎指标（例如上传日期、下载次数）来选择这些推荐。为确定热门内容，我们分析特定数据集或模型的点击和下载等聚合信号。这些信号不会识别我们的用户个人身份。基于这些信号，我们能够展示对数据集或模型的普遍兴趣。这些推荐并非针对我们的用户个性化。",
+        "Recommendations are built on the simple principle of reflecting community interest in a particular dataset or model. In general, we analyze in a certain moment in time primarily the datasets’ and models’ recency and popularity to make recommendations. Recommendations are not a guarantee of quality or suitability to your particular situation–you should always perform your own evaluation of datasets and models for your project.":
+          "推荐建立在反映社区对特定数据集或模型兴趣的简单原则之上。一般来说，我们在某个时间点主要分析数据集和模型的新近度和受欢迎程度来做出推荐。推荐并不保证质量或适合你的特定情况——你应该始终为你的项目自行评估数据集和模型。",
 
         // ===== 组织页 GUI 描述（Playwright 实测残留）=====
         "The world's largest ML community": "全球最大的机器学习社区",
