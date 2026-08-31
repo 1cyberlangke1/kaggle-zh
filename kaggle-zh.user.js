@@ -1,0 +1,1696 @@
+// ==UserScript==
+// @name         Kaggle 中文化插件
+// @namespace    https://github.com/1cyberlangke1/kaggle-zh
+// @description  中文化 Kaggle 界面的菜单及内容
+// @version      0.1.0
+// @author       1cyberlangke1
+// @license      MIT
+// @match        https://www.kaggle.com/*
+// @run-at       document-start
+// @grant        GM_addStyle
+// @grant        GM_registerMenuCommand
+// @grant        GM_unregisterMenuCommand
+// @grant        GM_getValue
+// @grant        GM_setValue
+// @supportURL   https://github.com/1cyberlangke1/kaggle-zh/issues
+// ==/UserScript==
+
+(function (window, document, undefined) {
+  "use strict";
+
+  /* ========================================================================
+   *  词库
+   * ======================================================================== */
+  const I18N = {};
+
+  I18N.conf = {
+    characterDataPages: [
+      "home",
+      "competitions",
+      "competition-detail",
+      "datasets",
+      "dataset-detail",
+      "code",
+      "notebook-detail",
+      "models",
+      "model-detail",
+      "discussions",
+      "leaderboard",
+      "profile",
+    ],
+    ignoreSelectors: {
+      "*": [
+        "pre",
+        "code",
+        ".markdown-body",
+        ".notebook-content",
+        "relative-time",
+        ".google-symbols",
+        ".MuiIcon-root",
+        "[class*=\"google-symbols\"]",
+        "[class*=\"MuiIcon\"]",
+        '[data-testid="breadcrumb"]',
+      ],
+    },
+  };
+
+  I18N["zh-CN"] = {
+    /*
+     *  ===== 词库维护指南 =====
+     *
+     *  添加新翻译：
+     *    在下面 public.static 里加一行：
+     *      '英文原文':    '中文翻译',
+     *    注意冒号对齐，缩进用 4 空格
+     *
+     *  正则翻译（public.regexp）：
+     *    用于处理动态文本，如 "Updated 3 days ago"
+     *    格式：[ /匹配正则/, '替换文本' ],
+     *    $1/$2 引用正则里括号捕获的内容
+     *
+     *  选择器翻译（public.selector）：
+     *    用于直接通过 CSS 选择器改元素文本
+     *    格式：[ "CSS选择器", '替换文本' ],
+     *
+     *  标题翻译（public.title）：
+     *    static 精确匹配页面标题
+     *    regexp 正则匹配页面标题
+     *
+     *  注意事项：
+     *    - 英文原文必须完全匹配页面上的文本（大小写敏感）
+     *    - 键值一样的条目不需要加（如 'Kaggle': 'Kaggle'）
+     *    - 数据标签（如 English、apache-2.0）不要翻译
+     */
+
+    public: {
+      static: {
+        // 导航栏 & 页头
+        "Home": "首页",
+        "Competitions": "比赛",
+        "competitions": "比赛",
+        "Competition": "比赛",
+        "competition": "比赛",
+        "Datasets": "数据集",
+        "datasets": "数据集",
+        "Dataset": "数据集",
+        "dataset": "数据集",
+        "Models": "模型",
+        "models": "模型",
+        "Model": "模型",
+        "model": "模型",
+        "Notebooks": "笔记本",
+        "notebooks": "笔记本",
+        "Notebook": "笔记本",
+        "notebook": "笔记本",
+        "Blog": "博客",
+        "Community": "社区",
+        "Docs": "文档",
+        "Documentation": "文档",
+        "Sign In": "登录",
+        "Register": "注册",
+        "Register with Email": "邮箱注册",
+        "Register with Google": "Google 注册",
+        "Log In": "登录",
+        "Sign Up": "注册",
+        "Search": "搜索",
+        "Explore": "探索",
+        "Learn": "学习",
+        "Courses": "课程",
+        "Course": "课程",
+        "More": "更多",
+        "See All": "查看全部",
+        "See all": "查看全部",
+        "View All": "查看全部",
+        "View all": "查看全部",
+        "View All Competitions": "查看全部比赛",
+        "View All Hackathons": "查看全部黑客松",
+        "All Competitions": "全部比赛",
+        "All datasets": "全部数据集",
+        "Featured": "精选",
+        "Featured Competition": "精选比赛",
+        "Featured Competitions": "精选比赛",
+        "Featured Hackathons": "精选黑客松",
+        "Ongoing": "进行中",
+        "Recent": "最近",
+        "Filters": "筛选",
+        "Filter": "筛选",
+        "Updated": "已更新",
+        "Trending Datasets": "热门数据集",
+        "Explore all competitions": "浏览全部比赛",
+        "Explore all public datasets": "浏览全部公开数据集",
+        "Leaderboard": "排行榜",
+        "leaderboard": "排行榜",
+        "Create": "创建",
+        "Create your own": "自己创建",
+        "New Dataset": "新数据集",
+        "New Notebook": "新笔记本",
+        "Host competitions": "主办比赛",
+        "Host a Competition": "主办比赛",
+        "Host a Hackathon": "主办黑客松",
+        "Host a Community Hackathon": "主办社区黑客松",
+        "Host hackathons": "主办黑客松",
+        "Join hackathons": "参加黑客松",
+        "Browse Ongoing Hackathons": "浏览进行中的黑客松",
+        "Run hackathons": "运行黑客松",
+        "Apply for a Grant": "申请资助",
+        "Getting Started": "快速开始",
+        "Getting Started Notebook": "快速入门笔记本",
+        "Fun practice problems": "趣味练习",
+        "Playground": "练习场",
+        "Playground Series": "练习场系列",
+        "APIs": "API",
+        "API": "API",
+        "Knowledge": "知识",
+        "Research": "研究",
+        "Resources": "资源",
+        "Organizations": "组织",
+        "Organization": "组织",
+        "Announcement": "公告",
+        "Announcements": "公告",
+        "Solution write-ups": "方案解析",
+        "Write-ups": "解析",
+        "Key Features": "关键特性",
+        "Overview": "概览",
+        "Data": "数据",
+        "Rules": "规则",
+        "Timeline": "时间线",
+        "Team": "团队",
+        "Teams": "团队",
+        "Discussion": "讨论",
+        "Discussions": "讨论",
+        "Prize": "奖金",
+        "Evaluation": "评估",
+        "Metric": "指标",
+        "Leaderboards": "排行榜",
+        "Submit": "提交",
+        "Submit Prediction": "提交预测",
+        "Submit Predictions": "提交预测",
+        "Submit Notebook": "提交笔记本",
+        "Edit": "编辑",
+        "Delete": "删除",
+        "Save": "保存",
+        "Cancel": "取消",
+        "Close": "关闭",
+        "Open": "打开",
+        "Download": "下载",
+        "Upload": "上传",
+        "Share": "分享",
+        "Copy": "复制",
+        "Copy Link": "复制链接",
+        "Public": "公开",
+        "Private": "私有",
+        "Hidden": "隐藏",
+        "Loading...": "加载中...",
+        "Load More": "加载更多",
+        "Show More": "显示更多",
+        "View Details": "查看详情",
+        "Continue": "继续",
+        "Back": "返回",
+        "Yes": "是",
+        "No": "否",
+        "OK": "确定",
+        "Confirm": "确认",
+        "Skip to": "跳转到",
+
+        // 比赛详情页
+        "Join Competition": "加入比赛",
+        "Join the Competition": "加入比赛",
+        "Join the Competition Here!": "在这里加入比赛！",
+        "Check the Leaderboard": "查看排行榜",
+        "Make a Submission": "提交结果",
+        "Competition Host": "比赛主办方",
+        "Participants": "参与者",
+        "Participation": "参与",
+        "Entrants": "参赛者",
+        "Beginner": "入门",
+        "Benchmarks": "基准测试",
+        "Citation": "引用",
+        "Cite": "引用",
+        "Frequently Asked Questions": "常见问题",
+        "Improve Your Score": "提升你的分数",
+        "Recommended Tutorial": "推荐教程",
+        "Goal": "目标",
+        "Description": "描述",
+        "Data page": "数据页",
+        "Get to Work": "开始工作",
+        "Prizes & Awards": "奖品与奖项",
+        "Binary Classification": "二分类",
+        "Categorization Accuracy": "分类准确率",
+        "Does not award Points or Medals": "不授予积分或奖牌",
+        "For Competition Help:": "比赛帮助：",
+        "How to Submit your Prediction to Kaggle": "如何在 Kaggle 提交预测",
+        "How Kaggle's Competitions Work": "Kaggle 比赛如何运作",
+        "How do I contact Support?": "如何联系支持",
+        "How do I create and manage a team?": "如何创建和管理团队",
+        "Kaggle Lingo Video": "Kaggle 术语视频",
+        "A Last Word on Kaggle Notebooks": "关于 Kaggle 笔记本的最终说明",
+        "Getting Started Prediction Competition": "入门预测比赛",
+        "Game Arena": "游戏基准测试",
+        "House Prices - Advanced Regression Techniques": "房价预测 - 高级回归技术",
+        "Titanic - Machine Learning from Disaster": "泰坦尼克号 - 灾难中的机器学习",
+
+        // 数据集详情页
+        "About Dataset": "关于数据集",
+        "About this file": "关于此文件",
+        "Activity Overview": "活动概览",
+        "Data Card": "数据卡",
+        "Data Explorer": "数据浏览器",
+        "Data Cleaning": "数据清洗",
+        "Data Visualization": "数据可视化",
+        "Data type conversion": "数据类型转换",
+        "Duplicate handling": "去重处理",
+        "Data preparation steps include:": "数据准备步骤包括：",
+        "Collaborators": "协作者",
+        "Authors": "作者",
+        "Columns": "列",
+        "Column": "列",
+        "Count": "计数",
+        "Coverage": "覆盖率",
+        "Downloads": "下载量",
+        "Detail": "详情",
+        "Detail View": "详情视图",
+        "Compact": "紧凑视图",
+        "Comments": "评论",
+        "Completed": "已完成",
+        "Cancelled": "已取消",
+        "Current status of the order": "订单当前状态",
+        "Date when the order was placed": "下单日期",
+        "Clean data": "干净数据",
+        "Business Intelligence dashboards": "商业智能仪表盘",
+        "Customer behavior analysis": "客户行为分析",
+        "Creating visual insights for business decisions": "为商业决策创建可视化洞察",
+        "Data cleaning and preprocessing": "数据清洗与预处理",
+
+        // 模型页
+        "All Filters": "全部筛选",
+        "All Models": "全部模型",
+        "Audio": "音频",
+        "Audio Command Detection": "音频命令检测",
+        "Audio Synthesis": "音频合成",
+        "Built End-to-End. Built for the Edge.": "端到端构建。为边缘而构建",
+        "Community Models": "社区模型",
+        "Data Type": "数据类型",
+        "Didn't find what you were looking for?": "没找到你要找的？",
+        "Fine Tunable": "可微调",
+        "Framework": "框架",
+        "Image": "图像",
+        "Image Segmentation": "图像分割",
+        "Language": "语言",
+        "Last Updated": "最后更新",
+        "Learn Guides": "学习指南",
+        "View Learn Guides": "查看学习指南",
+        "Learn how to use models": "学习如何使用模型",
+        "License": "许可证",
+        "Linked from Hugging Face": "从 Hugging Face 链接",
+        "Hugging Face Models": "Hugging Face 模型",
+        "Text": "文本",
+
+        // 代码页
+        "All notebooks": "全部笔记本",
+        "Competition Notebooks": "比赛笔记本",
+        "Explore all": "浏览全部",
+        "Package": "包",
+        "Recently Viewed": "最近浏览",
+        "Intro to Machine Learning": "机器学习入门",
+        // 讨论页
+        "Accomplishments": "成就",
+        "Advice and support on running your own competitions": "关于运营你自己比赛的建议和支持",
+        "Announcements, resources, and interesting discussions": "公告、资源和有趣的讨论",
+        "Competition Hosting": "比赛主办",
+        "Discuss the Kaggle platform & machine learning topics - this includes sharing feedback, asking questions, and more.": "讨论 Kaggle 平台与机器学习主题——包括分享反馈、提问等",
+        "Discussion from across Kaggle": "来自 Kaggle 各处的讨论",
+        "Forums": "论坛",
+        "General": "综合",
+        "Hotness": "热度",
+        "More Filters": "更多筛选",
+        "Machine Learning & Data Science Forum Discussions": "机器学习与数据科学论坛讨论",
+        "Computer Vision": "计算机视觉",
+        "NLP": "自然语言处理",
+        "Data Visualization": "数据可视化",
+        "Computer Vision": "计算机视觉",
+        // 搜索页
+        "All Topics and Writeups": "全部主题与解析",
+        "Benchmark Tasks": "基准测试任务",
+        "Competition Solution": "比赛方案",
+        "Discussion Comment": "讨论评论",
+        "Filter by": "按此筛选",
+        "How was your search?": "搜索体验如何？",
+        "Last 90 days": "最近 90 天",
+        "Let us know.": "请告诉我们。",
+        "Relevance": "相关性",
+        "This week": "本周",
+        "Today": "今天",
+        "Topic Type": "主题类型",
+        "Write Up Type": "解析类型",
+        "Skip to results": "跳到结果",
+        "Reply": "回复",
+        "Clear": "清除",
+        "Comment on:": "评论：",
+        "Total results": "总结果数",
+        "Others": "其他",
+        "You": "你",
+        "Tutorial": "教程",
+        "Tutorials": "教程",
+        "Writeups": "解析",
+        "Topics": "主题",
+        "Projects": "项目",
+        "Hackathon Project": "黑客松项目",
+        "Notebook": "笔记本",
+
+        // Notebook 详情页
+        "Copy & Edit": "复制并编辑",
+        "Course step": "课程步骤",
+        "Input": "输入",
+        "Output": "输出",
+        "Language": "语言",
+        "Logs": "日志",
+        "Runtime": "运行时",
+        "Version": "版本",
+        "Learn Tutorial": "学习教程",
+        "Continue exploring": "继续探索",
+        "Bonus Lesson": "额外课程",
+        "This Notebook has been released under the": "本笔记本已发布在以下许可下",
+        "open source license.": "开源许可下。",
+        // 公开个人主页
+        "Awards": "奖项",
+        "Badges": "徽章",
+        "Bio": "简介",
+        "Follow": "关注",
+        "Followers": "关注者",
+        "Following": "正在关注",
+        "Joined": "加入时间",
+        "Medals": "奖牌",
+        "Rank": "排名",
+        "View More": "查看更多",
+        "Kaggle Achievements": "Kaggle 成就",
+        "Expert": "专家",
+        "Grandmaster": "宗师",
+        "Community Competition Host": "社区比赛主办",
+        "Featured Competition Host": "精选比赛主办",
+        "Kaggle Learn Course Instructor": "Kaggle Learn 课程讲师",
+        "Notebooks Grandmaster": "笔记本宗师",
+        "Discussions Legacy Expert": "讨论区传承专家",
+        "Learn Guide Contributor": "学习指南贡献者",
+        "Kaggle Staff Alumni": "Kaggle 前员工",
+        "LinkedIn": "领英",
+        "Head of Kaggle Learn at Kaggle": "Kaggle Learn 负责人",
+        "Check out some of our courses on": "查看我们的课程",
+
+        // 模型详情页
+        "About Variation": "关于变体",
+        "Access": "访问",
+        "Base Model": "基础模型",
+        "Benchmark Results": "基准测试结果",
+        "Benefits": "优势",
+        "Call": "调用",
+        "Common Sense": "常识",
+        "Context and Task Complexity": "上下文与任务复杂度",
+        "DOI Citation": "DOI 引用",
+        "Variations": "变体",
+        "Params": "参数",
+        // BFS 补充：通用/导航
+        "All Benchmarks": "全部基准测试",
+        "Benchmark Suite": "基准测试套件",
+        "Open Benchmarks": "开放基准测试",
+        "Search Benchmark": "搜索基准测试",
+        "Multimodal Benchmark": "多模态基准测试",
+        "Research Grants": "研究资助",
+        "Past Events": "往期活动",
+        "Top Features": "核心特性",
+        "Table of Contents": "目录",
+        "Expand All": "全部展开",
+        "Collapse All": "全部折叠",
+        "Clear All": "全部清除",
+        "See Full Benchmark": "查看完整基准测试",
+        "Download CSV": "下载 CSV",
+        "Read Setup Guide": "阅读设置指南",
+        "Apply here": "在此申请",
+        "Report": "举报",
+        "Report issue": "举报问题",
+        "Help": "帮助",
+        "FAQ": "常见问题",
+        "FAQs": "常见问题",
+        "Questions?": "有问题？",
+        "Support/Contact": "支持/联系",
+        "Privacy & Access": "隐私与访问",
+        "Session State": "会话状态",
+        "Metadata": "元数据",
+        "Provenance": "来源",
+        "Limitations": "限制",
+        "Requirements": "要求",
+        "Processes": "流程",
+        "Tier": "层级",
+        "Tracks & Rubrics": "赛道与评分标准",
+
+        // 游戏/基准相关
+        "All Games": "全部游戏",
+        "Featured Games": "精选游戏",
+        "Game Benchmarks": "游戏基准测试",
+        "Gameplay Datasets": "游戏数据集",
+        "Games Covered": "覆盖的游戏",
+        "What is Game Arena?": "什么是游戏基准测试？",
+        "What is Kaggle Benchmarks?": "什么是 Kaggle 基准测试？",
+
+        // 比赛/黑客松
+        "Accept Rules": "接受规则",
+        "Create Hackathon": "创建黑客松",
+        "Create a Community Hackathon": "创建社区黑客松",
+        "Launch your Hackathon!": "启动你的黑客松！",
+        "Have an account?": "已有账号？",
+        "Forgot email?": "忘记邮箱？",
+        "Create account": "创建账号",
+        "Full Name": "全名",
+        "Email or phone": "邮箱或手机",
+        "Minimum of 7 characters": "至少 7 个字符",
+
+        // 排行榜/排名
+        "Code Rankings": "代码排名",
+        "Competition Rankings": "比赛排名",
+        "Dataset Rankings": "数据集排名",
+        "Kaggle Rankings": "Kaggle 排名",
+        "Matches Played": "已比赛数",
+        "Members": "成员",
+        "Entries": "参赛条目",
+        "Refresh": "刷新",
+        "Raw Data": "原始数据",
+
+        // 个人/成就
+        "Points": "积分",
+        "Grandmasters": "宗师们",
+        "Masters": "大师",
+        "Experts": "专家们",
+
+        // 学习
+        "Intro to Programming": "编程入门",
+        "Intro to SQL": "SQL 入门",
+        "Intro to Deep Learning": "深度学习入门",
+        "Intermediate Machine Learning": "中级机器学习",
+        "Time Series": "时间序列",
+        "Feature Engineering": "特征工程",
+        "Model Evaluation": "模型评估",
+        "Machine Learning Explainability": "机器学习可解释性",
+        "Geospatial Analysis": "地理空间分析",
+        "Transfer Learning for Computer Vision": "计算机视觉迁移学习",
+
+        // 其他
+        "Terms of Service": "服务条款",
+        "Managing Cookies in Your Browser": "在浏览器中管理 Cookie",
+        "Types of Cookies Used by Kaggle": "Kaggle 使用的 Cookie 类型",
+        // 登录/注册页
+        "Login or Register": "登录或注册",
+        "Welcome!": "欢迎！",
+        "Sign in with Email": "使用邮箱登录",
+        "Sign in with Facebook": "使用 Facebook 登录",
+        "Sign in with Google": "使用 Google 登录",
+        "Sign in with Yahoo": "使用 Yahoo 登录",
+        "Don't have an account?": "还没有账号？",
+        "Create one": "创建一个",
+        "Contact Us / Support": "联系我们 / 支持",
+        "email": "邮箱",
+        "password": "密码",
+        // 页面 & 板块标题
+        "The World's AI Proving Ground": "全球 AI 试验场",
+        "Who's on Kaggle?": "谁在 Kaggle 上？",
+        "Kaggle Competitions": "Kaggle 比赛",
+        "Find Open Datasets and Machine Learning Projects": "查找开放数据集与机器学习项目",
+        "Premier challenges with prizes": "带奖金的顶级挑战",
+        "Competitions & hackathons": "比赛与黑客松",
+        "Competitions and Hackathons": "比赛与黑客松",
+        "Hackathons": "黑客松",
+        "HACKATHON": "黑客松",
+        "COMPETITION": "比赛",
+        "Competitions created by other Kagglers using our no-cost, self-service platform.":
+          "由其他 Kaggle 用户使用免费自助平台创建的比赛",
+        "Competitions with approachable ML fundamentals.":
+          "涵盖易懂机器学习基础知识的比赛",
+        "Selected research and community competitions to explore.":
+          "精选的科研与社区比赛，等你探索",
+        "Recently Ended Competitions and Hackathons": "近期结束的比赛与黑客松",
+        "More Community Competitions and Hackathons": "更多社区比赛与黑客松",
+        "Introducing Community Hackathons": "介绍社区黑客松",
+        "Introducing Hackathons": "介绍黑客松",
+        "Private Hackathons": "私有黑客松",
+        "Learn about Community Competitions": "了解社区比赛",
+        "Data Hub": "数据中枢",
+        "Community Guidelines": "社区准则",
+        "Community Spotlight": "社区焦点",
+        "Benchmarks": "基准测试",
+        "Benchmark datasets": "基准数据集",
+        "Benchmarks SDK": "基准测试 SDK",
+        "Grant program": "资助计划",
+        "Benchmark Research Grants": "基准研究资助",
+        "Key Features": "关键特性",
+
+        // 页脚
+        "About": "关于",
+        "Our Team": "我们的团队",
+        "Company": "公司",
+        "Product": "产品",
+        "Resources": "资源",
+        "Terms": "条款",
+        "Privacy Policy": "隐私政策",
+        "Contact Us": "联系我们",
+        "Learn courses": "学习课程",
+        "Customers": "客户",
+        "Careers": "招聘",
+        "Press": "媒体",
+
+        // 登录后个人中心/工作台
+        "Your Profile": "你的个人资料",
+        "Your Work": "你的作品",
+        "All of Your Work": "你的全部作品",
+        "Edit your public profile": "编辑你的公开资料",
+        "Quietly working away": "默默耕耘中",
+        "No bio yet...": "还没有简介...",
+        "View Active Events": "查看进行中的活动",
+        "Progression": "进度",
+        "Tier progress": "等级进度",
+        "Login streak": "连续登录",
+        "Public activity": "公开动态",
+        "Created by you": "你创建的",
+        "Jump back In": "回到工作中",
+        "Jump back in, or start something new.": "回到工作中，或开始新项目",
+        "More things to do": "更多可做的事",
+        "Help us make relevant suggestions for you": "帮助我们为你提供相关推荐",
+        "Explore notebooks and upvote one that you find helpful": "探索笔记本，为有用的点赞",
+        "Add Tags": "添加标签",
+        "Add to Collection": "添加到收藏集",
+        "Bookmark": "书签",
+        "Bookmarks": "书签",
+        "Collaborations": "协作",
+        "Collections": "收藏集",
+        "Groups": "群组",
+        "Submissions": "提交记录",
+        "Responses": "回复",
+        "Cast your first upvote": "投出你的第一个赞同",
+        "Make a competition submission": "提交比赛结果",
+        "Commit complete": "提交完成",
+        "New Discussion": "新建讨论",
+        "New Leaderboard": "新排行榜",
+        "Show deprecated models": "显示已弃用模型",
+        "Hide stats": "隐藏统计",
+        "Recently Updated": "最近更新",
+        "Community Pulse": "社区动态",
+        "Inspire me": "给我灵感",
+        "How to start: Choose a focus for today": "如何开始：选择今天的专注方向",
+        "Explore Game Arena": "探索游戏基准测试",
+        "Explore all benchmarks": "浏览全部基准测试",
+        "Join Top AI Challenges": "加入顶级 AI 挑战",
+        "Explore a rotation of featured benchmarks curated by the Kaggle team": "探索 Kaggle 团队精选的基准测试轮换",
+        "in the past day": "在过去一天内",
+        "of your content. To see what others see, visit": "查看他人可见内容的访问方式",
+
+        // 学习课程页
+        "Begin Course": "开始课程",
+        "Bonus Lessons": "额外课程",
+        "Lessons": "课程",
+        "Exercise": "练习",
+        "Example": "示例",
+        "Instructor": "讲师",
+        "Download .ipynb": "下载 .ipynb",
+        "Download via": "通过以下方式下载",
+        "Response will appear here": "回复将显示在这里",
+        "Our courses are the fastest way to learn data science": "我们的课程是学习数据科学最快的途径",
+        "No cost, like all Kaggle Learn Courses": "免费，像所有 Kaggle Learn 课程一样",
+        "Hours to earn certificate": "获得证书所需小时数",
+        "Dropout and Batch Normalization": "Dropout 与批归一化",
+        "Overfitting and Underfitting": "过拟合与欠拟合",
+        "Deep Neural Networks": "深度神经网络",
+        "Stochastic Gradient Descent": "随机梯度下降",
+        "Add hidden layers to your network to uncover complex relationships.": "为你的网络添加隐藏层以揭示复杂关系",
+        "Add these special layers to prevent overfitting and stabilize training.": "添加这些特殊层以防过拟合并稳定训练",
+        "Learn about linear units, the building blocks of deep learning.": "了解线性单元——深度学习的基本构建块",
+        "These lessons aren't required for your certificate, but bridge the gap between courses and applying your new skills!": "这些课程对你的证书不是必需的，但能弥合课程与实际应用之间的差距！",
+        "Apply what you've learned": "应用你所学",
+        "Improve and test your skills": "提升并测试你的技能",
+        "Get started": "开始",
+        "Get started with Tensor Processing Units (TPUs)!": "开始使用张量处理单元（TPU）！",
+        "Use Keras and Tensorflow to train your first neural network.": "使用 Keras 和 TensorFlow 训练你的第一个神经网络",
+        "Use TensorFlow and Keras to build and train neural networks for structured data.": "使用 TensorFlow 和 Keras 构建并训练结构化数据的神经网络",
+        "Build convolutional neural networks with TensorFlow and Keras.": "使用 TensorFlow 和 Keras 构建卷积神经网络",
+        "Apply deep learning to another common task.": "将深度学习应用于另一个常见任务",
+        "Improve performance with extra capacity or early stopping.": "通过额外容量或早停来提升性能",
+        "Builds on": "基于",
+        "Preparation for": "为...准备",
+        "What do you want a model to do?": "你想让模型做什么？",
+        "Last update": "最后更新",
+        "Open Challenges": "开放挑战",
+        "Everything, past & present": "过去与现在的一切",
+        // 侧边栏 / 个人中心
+        "Your Kaggle Quota": "你的 Kaggle 配额",
+        "Learn to compete on Kaggle": "学习如何在 Kaggle 上参赛",
+        "Your profile": "你的个人资料",
+        "Resume editing": "继续编辑",
+        "Your longest is": "你最长的是",
+        "Edited": "已编辑",
+        "Viewed": "已查看",
+        "active": "活跃",
+        "Private view": "私有视图",
+        "Your Work": "你的作品",
+        "Your Profile": "你的个人资料",
+
+        // 学习课程页
+        "Guides": "指南",
+        "Learn more about courses.": "了解关于课程的更多内容",
+        "Learn more about guides.": "了解关于指南的更多内容",
+        "Kaggle Benchmarks Deep Dive": "Kaggle 基准测试深度解析",
+        "Kaggle Competitions Guide": "Kaggle 比赛指南",
+        "Intro to AI Ethics": "AI 伦理入门",
+        "Intro to Game AI and Reinforcement Learning": "游戏 AI 与强化学习入门",
+        "Introductory Natural Language Processing": "自然语言处理入门",
+        "Intermediate Natural Language Processing": "中级自然语言处理",
+        "Advanced Natural Language Processing": "高级自然语言处理",
+        "Advanced SQL": "高级 SQL",
+        "R Guide": "R 指南",
+        "TensorFlow Guide": "TensorFlow 指南",
+        "Apply machine learning to real-world forecasting tasks.": "将机器学习应用于真实预测任务",
+        "Build your own video game bots, using classic and cutting-edge algorithms.": "用经典与前沿算法构建你自己的游戏机器人",
+        "Create interactive maps, and discover patterns in geospatial data.": "创建交互式地图，发现地理空间数据的模式",
+        "Dive deeper into advanced NLP techniques and applications.": "深入高级 NLP 技术及其应用",
+        "Explore practical tools to guide the moral design of AI systems.": "探索指导 AI 系统伦理设计的实用工具",
+        "Extract human-understandable insights from any model.": "从任何模型中提取人类可理解的洞察",
+        "Gain the skills you need to do independent data science projects.": "获得独立完成数据科学项目所需的技能",
+        "Get started with Python, if you have no coding experience.": "没有编程经验？从 Python 开始",
+        "Handle missing values, non-numeric values, data leakage, and more.": "处理缺失值、非数值、数据泄露等",
+        "Learn SQL for working with databases, using Google BigQuery.": "使用 Google BigQuery 学习 SQL 处理数据库",
+        "Learn techniques and best practices for evaluating machine learning models.": "学习评估机器学习模型的技术与最佳实践",
+        "Learn the core ideas in machine learning, and build your first models.": "学习机器学习核心思想，构建你的第一个模型",
+        "Learn the most important language for data science.": "学习数据科学最重要的语言",
+        "Make great data visualizations. A great way to see the power of coding!": "制作出色的数据可视化，体验编码威力的绝佳方式！",
+        "Master efficient workflows for cleaning real-world, messy data.": "掌握清理真实杂数据的效率工作流",
+        "Solve short hands-on challenges to perfect your data manipulation skills.": "通过短小的动手练习完善你的数据操作技能",
+        "Start learning NLP with an approachable introduction.": "从易懂的入门开始学习 NLP",
+        "Take your SQL skills to the next level.": "将你的 SQL 技能提升到新高度",
+        "Take your natural language processing skills to the next level.": "将你的 NLP 技能提升到新高度",
+        "TensorFlow is a library for developing and training machine learning models.": "TensorFlow 是用于开发和训练机器学习模型的库",
+        "R is a programming language for statistical analysis and visualization.": "R 是用于统计分析和可视化的编程语言",
+        "Transfer Learning is the practice of using a pre-trained model towards a new task.": "迁移学习是使用预训练模型解决新任务的实践",
+        "5-Day AI Agents Intensive Course": "5 天 AI 智能体强化课程",
+        "5-Day AI Agents: Vibe Coding Course": "5 天 AI 智能体：Vibe 编程课程",
+        "5-Day Intensive Generative AI Course": "5 天生成式 AI 强化课程",
+        "Kaggle Competitions are machine learning challenges, often with large prizes.": "Kaggle 比赛是机器学习挑战，通常设有大奖",
+
+        // 首页 / 通用
+        "New and Exciting": "新内容与精彩推荐",
+        "New from Kagglers you follow": "你关注的 Kagglers 的新动态",
+        "Next Steps": "下一步",
+        "Open-ended explorations": "开放性探索",
+        "Partner with us": "与我们合作",
+        "Prize Pool": "奖池",
+        "Top Hosts": "顶级主办方",
+        "Coding": "编程",
+        "Created by fellow Kagglers": "由其他 Kaggle 用户创建",
+        "Join a conversation": "加入对话",
+        "Simulations": "模拟",
+        "Swag": "周边",
+        "Titanic competition": "泰坦尼克号比赛",
+        "Usability Rating:": "可用性评分：",
+        "Usability": "可用性",
+        "Type": "类型",
+        "Generate": "生成",
+        "Level Up Your Skills: 2 New Kaggle Learn Guides": "提升你的技能：2 个新 Kaggle Learn 指南",
+        "Approachable ML fundamentals": "易懂的机器学习基础",
+        "Kaggle's ecosystem": "Kaggle 生态",
+        "Logic": "逻辑",
+        "Make your first comment! Visit the": "发表你的第一条评论！访问",
+        "Learn to compete on Kaggle": "学习如何在 Kaggle 上参赛",
+
+        // 比赛页卡片文案
+        "Follow our guide to make your first submission to the": "按照我们的指南完成你的首次提交",
+        "Build solutions to solve the industry's hardest AI problems and reveal the true state-of-the-art.": "构建解决行业最难 AI 问题的方案，展现真正的前沿水平",
+        // 页面提示 / 引导文案（残留检测补充）
+        "Explore and run machine learning code with Kaggle Notebooks. Find help in the": "使用 Kaggle Notebooks 探索并运行机器学习代码。在以下位置寻找帮助",
+        "Join hackathons hosted by Kaggle community members and put your skills to the test.": "参加 Kaggle 社区成员主办的黑客松，检验你的技能",
+        "New to Kaggle? Build your skills and learn by doing in our monthly low-stakes": "Kaggle 新手？通过我们每月的低门槛活动边做边学",
+        "Apply for compute and infrastructure support for novel research benchmarks": "为新颖研究基准申请算力与基础设施支持",
+        "Registration is now open for the 5-Day AI Agents: Intensive Vibecoding Course with Google": "与 Google 合作的 5 天 AI 智能体密集 Vibe 编程课程现已开放注册",
+        "or explore discussions on": "或在以下板块探索讨论",
+        "Follow our guide to make your first submission to the": "按照我们的指南完成你的首次提交到",
+        "AI Benchmark Sandbox: Discover What Works": "AI 基准沙盒：发现有效方法",
+        // 通用界面 / 按钮 / 状态（全页面扫描补充）
+        "Task": "任务",
+        "Tasks": "任务",
+        "Discover and use thousands of machine learning models, including the most popular diffusion models and LLMs.": "发现并使用数千个机器学习模型，包括最流行的扩散模型和 LLM。",
+        "Explore machine learning code authored by the Kaggle community.": "浏览 Kaggle 社区编写的机器学习代码。",
+        "Explore models from organizations like Google Research, Deepmind, and more": "浏览来自 Google Research、Deepmind 等组织的模型",
+        "Explore models shared by Kaggle community members including models finetuned for competitions using datasets.": "浏览 Kaggle 社区成员共享的模型，包括使用数据集为比赛微调的模型。",
+        "For example, if you're working on a natural language processing task, explore text models": "例如，如果你正在处理自然语言处理任务，可浏览文本模型",
+        "Learn how to work with pre-trained models with high-quality end-to-end examples.": "通过高质量端到端示例学习如何使用预训练模型。",
+        "Model Finder": "模型查找器",
+        "Models for Audio Data": "音频数据模型",
+        "Models for Image Data": "图像数据模型",
+        "Models for Text Data": "文本数据模型",
+        "Models uploaded by the Kaggle community": "Kaggle 社区上传的模型",
+        "What kind of problem are you trying to solve?": "你想解决什么类型的问题？",
+        "Use models for classification, pitch detection, and automatic speech recognition, among other tasks.": "使用模型进行分类、音高检测和自动语音识别等任务。",
+        "Use models for classification, segmentation, object detection, and pose detection, among other tasks.": "使用模型进行分类、分割、目标检测和姿态检测等任务。",
+        "Use models for sentiment analysis, semantic textual similarity, and text to video retrieval, among other tasks.": "使用模型进行情感分析、语义文本相似度和文本到视频检索等任务。",
+        "to share with the community and use the": "与社区分享并使用",
+        "Usability Rating": "可用性评分",
+        "Explore, analyze, and share quality data.": "探索、分析并分享优质数据。",
+        "Recently Viewed Datasets": "最近浏览的数据集",
+        "about data types, creating, and collaborating.": "关于数据类型、创建与协作。",
+        "Pre-Trained Model": "预训练模型",
+        "Last": "最后一页",
+        "Questions & Answers": "问答",
+        "People": "人员",
+        "Project": "项目",
+        "topic Type": "主题类型",
+        "viewed By You": "你查看过的",
+        "write Up Type": "解析类型",
+        "Entry Deadline": "提交截止",
+        "Final Submission Deadline": "最终提交截止",
+        "Team Merger Deadline": "组队合并截止",
+        "Start Date": "开始日期",
+        "Submission File": "提交文件",
+        "Your Goal:": "你的目标：",
+        "Please note:": "请注意：",
+        "Start": "开始",
+        "Submissions are evaluated on": "提交将根据以下标准评估",
+        "between the predicted probability and the observed target.": "在预测概率与观察目标之间",
+        "in the test set, you must predict the probability for the target variable": "在测试集中，你必须预测目标变量的概率",
+        "Playground Prediction Competition": "练习场预测比赛",
+        "Synthetically-Generated Datasets": "合成生成的数据集",
+        "Welcome to the 2024 Kaggle Playground Series!": "欢迎来到 2024 Kaggle 练习场系列！",
+        "Apply for a Resource Grant": "申请资源资助",
+        "Build a benchmark from your local dev environment": "从本地开发环境构建基准",
+        "CLI command": "CLI 命令",
+        "Community Benchmarks": "社区基准测试",
+        "Creators": "创建者",
+        "Download our": "下载我们的",
+        "Featured Benchmarks": "精选基准测试",
+        "Factuality": "事实性",
+        "Math": "数学",
+        "Reasoning": "推理",
+        "Multilinguality": "多语言",
+        "Help us improve": "帮助我们改进",
+        "Learn more about courses": "了解课程详情",
+        "public notebooks": "公开笔记本",
+        "[Private Datasource]": "[私有数据源]",
+        "1st Place - Choice of Kaggle merchandise": "第 1 名 - 选择 Kaggle 周边",
+        "2nd Place - Choice of Kaggle merchandise": "第 2 名 - 选择 Kaggle 周边",
+        "3rd Place - Choice of Kaggle merchandise": "第 3 名 - 选择 Kaggle 周边",
+        "Roc Auc Score": "ROC AUC 分数",
+        "area under the ROC curve": "ROC 曲线下面积",
+        "Tags": "标签",
+        ". The file should contain a header and have the following format:": "文件应包含表头并具有以下格式：",
+        "Kaggle uses cookies from Google to deliver and enhance the quality of its services and to analyze traffic.": "Kaggle 使用来自 Google 的 Cookie 来交付和提升服务质量，并分析流量。",
+        "on GitHub and let your AI agent guide you.": "在 GitHub 上并让你的 AI 智能体引导你",
+        "showcases top AI models competing in popular games.": "展示参与热门游戏竞争的顶级 AI 模型",
+        "Late Submission": "延迟提交",
+        "Prizes": "奖品",
+        "Code Competition": "代码比赛",
+        "Paper Track": "论文赛道",
+        "About the Tabular Playground Series": "关于表格练习场系列",
+        "Join the competition!": "加入比赛！",
+        "Create a notebook": "创建笔记本",
+        "New notebook": "新笔记本",
+        "New Model": "新模型",
+        "Download dataset as zip": "将数据集下载为 zip",
+        "Export metadata as Croissant": "将元数据导出为 Croissant",
+        "Make a model request": "提交模型请求",
+        "View all community models": "查看全部社区模型",
+        "View all organization models": "查看全部组织模型",
+        "View less": "收起",
+        "Recent Comments": "最新评论",
+        "Trending": "热门",
+        "Trending Models": "热门模型",
+        "Recently Viewed Models": "最近浏览的模型",
+        "Your Activity": "你的动态",
+        "Your Discussions": "你的讨论",
+        "Not Viewed": "未查看",
+        "Viewed By You": "你查看过",
+        "Top Contributors": "顶尖贡献者",
+        "Help us improve Kaggle": "帮助我们改进 Kaggle",
+        "Take our Survey": "参与我们的调查",
+        "Take Survey": "参与调查",
+        "Tell us what you love, hate, and wish for": "告诉我们你喜欢、讨厌和期待什么",
+        "Something missing?": "有遗漏吗？",
+        "How do you use this dataset?": "你如何使用这个数据集？",
+        "What have you used this dataset for?": "你把这个数据集用于什么？",
+        "How would you describe this dataset?": "你会如何描述这个数据集？",
+        "Data source:": "数据来源：",
+        "See what others are saying about this dataset": "看看其他人对这个数据集的评价",
+        "Suggest Edits": "建议编辑",
+        "Request Access": "请求访问",
+        "No data": "无数据",
+        "No Thanks": "不用了，谢谢",
+        "Never": "从不",
+        "Last month": "上个月",
+        "in the last 30 days": "在过去 30 天",
+        "The first stop for new Kagglers": "新 Kaggle 用户的第一站",
+        "Learn how": "学习如何",
+        "Learn Courses": "学习课程",
+        "Take a course with Kaggle Notebooks": "使用 Kaggle Notebooks 学习课程",
+        "Your first lines of code": "你的第一行代码",
+        "Your first machine learning model": "你的第一个机器学习模型",
+
+        // 比赛详情页 UI
+        "What Data Will I Use in This Competition?": "我将在本次比赛中使用什么数据？",
+        "What is a Getting Started competition?": "什么是入门比赛？",
+        "Why did my team disappear from the leaderboard?": "为什么我的队伍从排行榜消失了？",
+        "This competition runs indefinitely with a rolling leaderboard.": "本比赛无限期进行，排行榜滚动更新",
+        "Submission File Format": "提交文件格式",
+        "The file should have exactly 2 columns:": "文件应恰好包含 2 列：",
+        "Read more": "阅读更多",
+        "Check out the": "查看",
+        "Once you're ready to make a submission and get on the leaderboard:": "准备好提交并登上排行榜后：",
+        "See how your model ranks against other Kagglers on our leaderboard.": "看看你的模型在排行榜上相对其他 Kaggle 用户的排名",
+        "Upload a CSV file in the submission file format. You're able to submit 10 submissions a day.": "以提交文件格式上传 CSV 文件，每天可提交 10 次",
+        "Upload your prediction as a submission on Kaggle and receive an accuracy score.": "在 Kaggle 上传你的预测作为提交，获得准确率分数",
+
+        // 数据集 / 模型详情栏目
+        "Classification": "分类",
+        "Data Preprocessing": "数据预处理",
+        "Handling missing values": "处理缺失值",
+        "Removing invalid records": "移除无效记录",
+        "Feature creation (Sales calculation)": "特征创建（销售额计算）",
+        "Identifying trends and patterns": "识别趋势与模式",
+        "Input:": "输入：",
+        "Output:": "输出：",
+        "Name": "名称",
+        "Category": "类别",
+        "Status": "状态",
+        "Version": "版本",
+        "Versions": "版本",
+        "Size": "大小",
+        "Type": "类型",
+        "Language": "语言",
+        "License": "许可证",
+        "Owner": "拥有者",
+        "Publisher": "发布者",
+        "Author Name": "作者名",
+        "Citation Type": "引用类型",
+        "BibTeX": "BibTeX",
+        "APA": "APA",
+        "DOI (Digital Object Identifier)": "DOI（数字对象标识符）",
+        "Example Use": "示例用法",
+        "Model Card": "模型卡",
+        "Model Data": "模型数据",
+        "Model Details": "模型详情",
+        "Model Variations": "模型变体",
+        "Model Information": "模型信息",
+        "Model Page": "模型页面",
+        "Implementation Information": "实现信息",
+        "Intended Usage": "预期用途",
+        "Usage and Limitations": "用途与限制",
+        "Training Data": "训练数据",
+        "Training Dataset": "训练数据集",
+        "Ethics and Safety": "伦理与安全",
+        "Ethical Considerations and Risks": "伦理考量与风险",
+        "Misinformation and Misuse": "虚假信息与滥用",
+        "Bias and Fairness": "偏见与公平",
+        "Evaluation Approach": "评估方法",
+        "Evaluation Results": "评估结果",
+        "Resources and Technical Documentation": "资源与技术文档",
+        "Research and Education": "研究与教育",
+        "Transparency and Accountability:": "透明度与问责：",
+        "To access": "要访问",
+        "on Kaggle, you need to first request access.": "在 Kaggle 上，你需要先请求访问",
+        "Model evaluation metrics and results.": "模型评估指标与结果",
+        "Data used for model training and how the data was processed.": "用于模型训练的数据及其处理方式",
+        "Details about the model internals.": "关于模型内部的细节",
+
+        // 讨论页 UI
+        "Posted": "已发布",
+        "Recent topics by": "最新主题作者",
+        "Online Communities": "在线社区",
+        "Technical advice from other data scientists": "来自其他数据科学家的技术建议",
+        "Celebrate success, share achievements!": "庆祝成功，分享成就！",
+        "Q&A": "问答",
+        "Product Announcements": "产品公告",
+        "Product Feedback": "产品反馈",
+        "New product features & updates from the Kaggle Team": "来自 Kaggle 团队的新功能与更新",
+        "New to Kaggle API? Here's how to": "Kaggle API 新手？这里教你如何",
+        "New to Kaggle CLI? Here's how to": "Kaggle CLI 新手？这里教你如何",
+        // 侧边栏 / 账户 / placeholder（补充）
+        "Code": "代码",
+        "Educator Resources": "教育资源",
+        "Privacy": "隐私",
+        "Your Groups": "你的群组",
+        "Your API tokens": "你的 API 令牌",
+        "Sign Out": "退出登录",
+        "AI quota applies to Kaggle Benchmarks": "AI 配额适用于 Kaggle 基准测试",
+        "GPU": "GPU",
+        "TPU": "TPU",
+        "AI": "AI",
+        "Search benchmarks": "搜索基准测试",
+        "Discover open, rigorous benchmarks and leaderboards from top AI labs, researchers and the Kaggle community in one place. View": "在一个地方发现来自顶级 AI 实验室、研究者和 Kaggle 社区的开放、严格的基准测试与排行榜。查看",
+        // 通用按钮 & 状态
+        "See All": "查看全部",
+        "View all": "查看全部",
+        "Learn more": "了解更多",
+        "OK, Got it.": "好的，知道了",
+        "add": "添加",
+        "close": "关闭",
+        "open": "打开",
+        "settings": "设置",
+        "account": "账户",
+        "notifications": "通知",
+        "Your notebook finished": "你的笔记本已完成",
+        "TASK": "任务",
+        "LANGUAGE": "语言",
+        "OTHER": "其他",
+        "Gemma on Kaggle": "在 Kaggle 上的 Gemma",
+        "Gemma on Vertex Model Garden": "Vertex Model Garden 上的 Gemma",
+        "forums": "论坛",
+        "PUBLISHED ON": "发布于",
+        "posted a dataset": "发布了一个数据集",
+        "Your notifications": "你的通知",
+        "Settings": "设置",
+        "Go beyond vibe checks. See responses to your prompt from two frontier models, then turn it into a repeatable Benchmark in": "超越直觉检查。查看两个前沿模型对你的提示词的响应，然后将其转化为可重复的基准测试，在",
+        "The newsfeed is now in an experimental state! Now you will see new content from only users you follow, and announcements from Kaggle.": "新闻源现处于实验状态！现在你将只看到你关注用户的新内容以及 Kaggle 的公告。",
+        "AI quota applies to": "AI 配额适用于",
+        "total created": "总创建数",
+        "PROMPT": "提示词",
+        "total joined": "总加入数",
+        "total posted": "总发布数",
+        "total completed": "总完成数",
+        "Kaggle's ecosystem": "Kaggle 生态系统",
+        "Exited": "已退出",
+        "For each": "对于每个",
+        "Playground Series - Season 4, Episode 1": "练习场系列 - 第 4 季，第 1 集",
+        "Same as the Final Submission Deadline": "与最终提交截止相同",
+        "- Same as the Final Submission Deadline": "- 与最终提交截止相同",
+        "Generate": "生成",
+        "Use": "使用",
+        "Software": "软件",
+        "Hardware": "硬件",
+        "Average": "平均值",
+        "Editor": "编辑",
+        "Admin": "管理员",
+        "Owner": "所有者",
+        "Citations": "引用",
+        "Sources": "来源",
+        "Summary": "摘要",
+        "Views": "浏览量",
+        "Select all": "全选",
+        "Related Notebooks": "相关笔记本",
+        "Load via": "通过以下方式加载",
+        "Tools used:": "使用的工具：",
+        "Expected Update Frequency": "预期更新频率",
+        "Temporal Coverage Start Date": "时间覆盖开始日期",
+        "Temporal Coverage End Date": "时间覆盖结束日期",
+        "Geospatial Coverage": "地理空间覆盖",
+        "Collection Methodology": "收集方法",
+        "High-quality notebooks": "高质量笔记本",
+        "downloads per view": "每次浏览的下载量",
+        "Text Generation": "文本生成",
+        "Text-To-Text Generation": "文本到文本生成",
+        "Inputs and outputs": "输入与输出",
+        "Content Creation and Communication": "内容创作与沟通",
+        "Open in Vertex AI": "在 Vertex AI 中打开",
+        "Responsible Generative AI Toolkit": "负责任生成式 AI 工具包",
+        "Factual Accuracy": "事实准确性",
+        "Gemma Model Card": "Gemma 模型卡",
+        "on Kaggle": "在 Kaggle 上",
+        "On Kaggle": "在 Kaggle 上",
+        "Discuss the Kaggle platform & machine learning topics – this includes sharing feedback, asking questions, and more.": "讨论 Kaggle 平台与机器学习主题——包括分享反馈、提问等",
+
+        // ===== /settings 账户设置页 =====
+        "API Tokens": "API 令牌",
+        "Account": "账户",
+        "Active logins": "活跃登录",
+        "Automatic Upvote when forking a Notebook": "复刻笔记本时自动点赞",
+        "Change email": "更改邮箱",
+        "Daily AI Models": "每日 AI 模型",
+        "Delete Kaggle account": "删除 Kaggle 账户",
+        "Delete account": "删除账户",
+        "Google email": "Google 邮箱",
+        "Identity verification": "身份验证",
+        "Kaggle GPU": "Kaggle GPU",
+        "Kaggle TPU": "Kaggle TPU",
+        "Learn More": "了解更多",
+        "Learn more about progression": "了解更多关于等级提升",
+        "Light theme": "浅色主题",
+        "Monthly AI Models": "每月 AI 模型",
+        "Notifications": "通知",
+        "Open Upload Notebook": "打开上传笔记本",
+        "Permanently delete your Kaggle account": "永久删除你的 Kaggle 账户",
+        "Phone verification": "手机验证",
+        "Private Datasets": "私有数据集",
+        "Private Models": "私有模型",
+        "Quotas": "配额",
+        "Remove data from Persona": "从 Persona 中移除数据",
+        "Theme": "主题",
+        "Verified": "已验证",
+        "Your account number": "你的账户编号",
+        "Your email address": "你的邮箱地址",
+        "Your linked accounts": "你的关联账户",
+        "Your username": "你的用户名",
+        "visit the Google Cloud Platform page": "访问 Google Cloud Platform 页面",
+
+        // ===== /settings/api API 设置页 =====
+        "API tokens are supported by the": "API 令牌受",
+        "Create Legacy API Key": "创建旧版 API 密钥",
+        "Creation Time": "创建时间",
+        "Expire All Tokens": "使所有令牌过期",
+        "Expire Legacy API Key": "使旧版 API 密钥过期",
+        "Generate New Token": "生成新令牌",
+        "Kaggle SDK": "Kaggle SDK",
+        "Last Use Time": "最后使用时间",
+        "Legacy API Credentials": "旧版 API 凭据",
+        "Refresh token": "刷新令牌",
+        "Requested By": "请求者",
+        "Token Name": "令牌名称",
+        "kaggle CLI": "kaggle CLI",
+
+        // ===== /settings/notifications 通知设置页 =====
+        "@mentions by Kaggle users you don't follow": "来自你未关注 Kaggle 用户的 @提及",
+        "@mentions by Kaggle users you follow": "来自你关注 Kaggle 用户的 @提及",
+        "Alerts About Your Work": "关于你作品的提醒",
+        "Allow news and tips emails": "允许新闻和提示邮件",
+        "Allow site and email notifications": "允许站点和邮件通知",
+        "Benchmarks you follow": "你关注的基准测试",
+        "Comments and Topics": "评论和主题",
+        "Comments on topics you've commented on": "你评论过的主题的新评论",
+        "Competition teams you join": "你加入的比赛队伍",
+        "Competitions you join": "你加入的比赛",
+        "Content you follow": "你关注的内容",
+        "Datasets you own": "你拥有的数据集",
+        "Direct Messages from Kaggle users": "来自 Kaggle 用户的私信",
+        "Discussions with Kaggle users": "与 Kaggle 用户的讨论",
+        "Email": "邮件",
+        "Email, Site": "邮件，站点",
+        "Mentions of you by Kaggle users": "Kaggle 用户对你的提及",
+        "New Follower": "新关注者",
+        "New model suggestions for your benchmarks": "为你基准测试的新模型建议",
+        "New replies in a topic I'm following": "我关注主题的新回复",
+        "New topics in a forum I'm following": "我关注论坛的新主题",
+        "Notebooks you own": "你拥有的笔记本",
+        "Notifications when someone starts following you": "有人开始关注你时通知",
+        "Organizations you own": "你拥有的组织",
+        "Resources shared with you": "与你共享的资源",
+        "Status Alerts": "状态提醒",
+        "Suggestions you own": "你拥有的建议",
+        "Upvotes on one of my topics": "我某个主题的赞同",
+        "Your Kaggle Achievements": "你的 Kaggle 成就",
+        "Your email": "你的邮箱",
+
+        // ===== 其他页面残留 UI =====
+        "Benchmark": "基准测试",
+        "Fine-Tunable": "可微调",
+        "Team": "团队",
+        "Variation": "变体",
+        "foundation models": "基础模型",
+        "internal policies": "内部政策",
+        "our policies": "我们的政策",
+        "partial score": "部分得分",
+        "· Published On": "· 发布于",
+        "Apply": "申请",
+        "Expected update frequency": "预期更新频率",
+        "You May Also Like": "你可能还喜欢",
+        "set up your API keys": "设置你的 API 密钥",
+        "· Updated": "· 已更新",
+        "Best single-model score": "最佳单模型得分",
+        "Kaggle’s ecosystem": "Kaggle 生态系统",
+
+        // ===== tooltip / title 属性 =====
+        "Clear prompt": "清除提示词",
+        "Collapse": "折叠",
+        "Collapse AI Benchmark Sandbox": "折叠 AI 基准测试沙盒",
+        "Collapse Edited": "折叠已编辑",
+        "Collapse Viewed": "折叠已查看",
+        "Competition Options": "比赛选项",
+        "Data Hub": "数据中枢",
+        "Expand": "展开",
+        "Game Arena": "游戏基准测试",
+        "Navigation menu": "导航菜单",
+        "Your Work": "你的作品",
+
+        // ===== /settings/notifications 通知页 & 设置页描述文本 =====
+        "No Active Events": "无进行中的事件",
+        "Keep track of competition submissions, benchmark runs, dataset uploads, scheduled notebooks, and running notebooks here.": "在这里跟踪比赛提交、基准测试运行、数据集上传、计划笔记本和正在运行的笔记本。",
+        "New Benchmark Task": "新基准测试任务",
+        "Control over your Kaggle account and all communications": "控制你的 Kaggle 账户和所有通信",
+        "Allows creating multiple tokens and managing them individually. Creating a new token doesn't expire any existing tokens or legacy API credentials (see section below).": "允许创建多个令牌并单独管理。创建新令牌不会使任何现有令牌或旧版 API 凭据过期（见下文）。",
+
+        // ===== /settings/api API 页描述文本（Playwright 实测残留）=====
+        "Expires any existing legacy keys and downloads a kaggle.json file with your new credentials. This does not expire any existing API tokens (see above).": "使所有现有旧版密钥过期，并下载一个包含你新凭据的 kaggle.json 文件。这不会使任何现有 API 令牌过期（见上文）。",
+        "does not expire any existing API tokens (see above).": "不会使任何现有 API 令牌过期（见上文）。",
+        "We recommend using API tokens (see section above) rather than legacy API credentials": "我们建议使用 API 令牌（见上文）而不是旧版 API 凭据",
+
+        // ===== 头像下拉菜单：配额显示片段（Playwright 实测被拆分的节点）=====
+        "Daily:": "每日：",
+        "Monthly:": "每月：",
+        "New Badge Received": "收到新徽章",
+      },
+            regexp: [
+        // 动态时间：X ago / X to go / 缩写时间
+        // 精确时间单位（必须先于宽泛 ago/to go 规则）
+        [/^(\d+) days ago$/, "$1 天前"],
+        [/^(\d+) days$/, "$1 天"],
+        [/^你最长的是 (\d+) days$/, "你最长的是 $1 天"],
+        [/^PUBLISHED ON (.+)$/, "发布于 $1"],
+        [/^(\d+) hours ago$/, "$1 小时前"],
+        [/^(\d+) months ago$/, "$1 个月前"],
+        [/^(\d+) years ago$/, "$1 年前"],
+        [/^A month ago$/, "1 个月前"],
+        [/^An hour ago$/, "1 小时前"],
+        [/^A day ago$/, "1 天前"],
+        [/^(\d+) days to go$/, "剩余 $1 天"],
+        [/^(\d+) hours to go$/, "剩余 $1 小时"],
+        [/^(\d+) months to go$/, "剩余 $1 个月"],
+        [/^(\d+) years to go$/, "剩余 $1 年"],
+        [/^A month to go$/, "剩余 1 个月"],
+        [/^An hour to go$/, "剩余 1 小时"],
+        [/^A day to go$/, "剩余 1 天"],
+        [/^Updated (.+) ago$/, "更新于 $1 前"],
+        [/^a month ago$/i, "1 个月前"],
+        [/^a year ago$/i, "1 年前"],
+        [/^an hour ago$/i, "1 小时前"],
+        [/^-? ?January (\d{1,2}), (\d{4})$/, "$2年1月$1日"],
+        [/^-? ?February (\d{1,2}), (\d{4})$/, "$2年2月$1日"],
+        [/^-? ?March (\d{1,2}), (\d{4})$/, "$2年3月$1日"],
+        [/^-? ?April (\d{1,2}), (\d{4})$/, "$2年4月$1日"],
+        [/^-? ?May (\d{1,2}), (\d{4})$/, "$2年5月$1日"],
+        [/^-? ?June (\d{1,2}), (\d{4})$/, "$2年6月$1日"],
+        [/^-? ?July (\d{1,2}), (\d{4})$/, "$2年7月$1日"],
+        [/^-? ?August (\d{1,2}), (\d{4})$/, "$2年8月$1日"],
+        [/^-? ?September (\d{1,2}), (\d{4})$/, "$2年9月$1日"],
+        [/^-? ?October (\d{1,2}), (\d{4})$/, "$2年10月$1日"],
+        [/^-? ?November (\d{1,2}), (\d{4})$/, "$2年11月$1日"],
+        [/^-? ?December (\d{1,2}), (\d{4})$/, "$2年12月$1日"],
+        [/^-? ?Jan (\d{1,2}), (\d{4})$/, "$2年1月$1日"],
+        [/^-? ?Feb (\d{1,2}), (\d{4})$/, "$2年2月$1日"],
+        [/^-? ?Mar (\d{1,2}), (\d{4})$/, "$2年3月$1日"],
+        [/^-? ?Apr (\d{1,2}), (\d{4})$/, "$2年4月$1日"],
+        [/^-? ?May (\d{1,2}), (\d{4})$/, "$2年5月$1日"],
+        [/^-? ?Jun (\d{1,2}), (\d{4})$/, "$2年6月$1日"],
+        [/^-? ?Jul (\d{1,2}), (\d{4})$/, "$2年7月$1日"],
+        [/^-? ?Aug (\d{1,2}), (\d{4})$/, "$2年8月$1日"],
+        [/^-? ?Sep (\d{1,2}), (\d{4})$/, "$2年9月$1日"],
+        [/^-? ?Oct (\d{1,2}), (\d{4})$/, "$2年10月$1日"],
+        [/^-? ?Nov (\d{1,2}), (\d{4})$/, "$2年11月$1日"],
+        [/^-? ?Dec (\d{1,2}), (\d{4})$/, "$2年12月$1日"],
+        [/^(.+) ago$/, "$1 前"],
+        [/^(.+) to go$/, "剩余 $1"],
+        [/^(.+) to complete$/, "需完成 $1"],
+        [/^(\d+(?:\.\d+)?) second run - successful$/, "$1 秒运行成功"],
+        [/^(\d+)h (\d+)m (\d+)s$/, "$1 小时 $2 分 $3 秒"],
+        [/^(\d+)m (\d+)s$/, "$1 分 $2 秒"],
+        [/^(\d+)h ago$/, "$1 小时前"],
+        [/^(\d+)m ago$/, "$1 分钟前"],
+        [/^(\d+)d ago$/, "$1 天前"],
+        [/^(\d+)mo ago$/, "$1 个月前"],
+        [/^(\d+)y ago$/, "$1 年前"],
+        [/^(\d+)h$/, "$1 小时"],
+        [/^(\d+)m$/, "$1 分钟"],
+        [/^(\d+)d$/, "$1 天"],
+        [/^(\d+)mo$/, "$1 个月"],
+        [/^(\d+)m 前$/, "$1 分钟前"],
+        [/^(\d+)h 前$/, "$1 小时前"],
+        [/^(\d+)d 前$/, "$1 天前"],
+        [/^(\d+)mo 前$/, "$1 个月前"],
+        [/^(\d+)y 前$/, "$1 年前"],
+        // 数量统计：评论 / 赞同 / 团队 / 文件 / 模型
+        [/^(\d+) replies$/, "$1 条回复"],
+        [/^by (.+)$/, "作者：$1"],
+        [/^(\d+) Notebooks?$/, "$1 个笔记本"],
+        [/^Updated (.+) ago · (\d+) Variations?$/, "更新于 $1 前 · $2 个变体"],
+        [/^(\d+) Variations? · (\d+) Notebooks?$/, "$1 个变体 · $2 个笔记本"],
+        [/^(\d+(?:,\d+)*) comments$/, "$1 条评论"],
+        [/^(\d+(?:,\d+)*) comment$/, "$1 条评论"],
+        [/^(\d+(?:,\d+)*) upvotes$/, "$1 个赞同"],
+        [/^(\d+(?:,\d+)*) upvote$/, "$1 个赞同"],
+        [/^(\d+(?:,\d+)*) Teams$/, "$1 支队伍"],
+        [/^(\d+(?:,\d+)*) Team$/, "$1 支队伍"],
+        [/^(\d+(?:,\d+)*) models$/, "$1 个模型"],
+        [/^(\d+(?:,\d+)*) model$/, "$1 个模型"],
+        [/^(\d+(?:,\d+)*) files$/, "$1 个文件"],
+        [/^(\d+(?:,\d+)*) file$/, "$1 个文件"],
+        [/^(\d+(?:,\d+)*) Files? \(([^)]+)\)$/, "$1 个文件（$2）"],
+        // 文件大小
+        [/^(\d+(?:\.\d+)?) (B|kB|MB|GB|TB)$/, "$1 $2"],
+        // 数据集 / 模型统计
+        [/^(\d+(?:\.\d+)?)K$/, "$1K"],
+        [/^(\d+(?:\.\d+)?)B Params$/, "$1B 参数"],
+        [/^(\d+) Variations$/, "$1 个变体"],
+        [/^(\d+) Variation · (\d+) Notebooks$/, "$1 个变体 · $2 个笔记本"],
+        // 进度 / 排名
+        [/^Current top 3 \(of (\d+)\)$/, "当前前 3（共 $1）"],
+        [/^(\d+) of (\d+)$/, "$1 / $2"],
+        [/^See all \((\d+)\)$/, "查看全部（$1）"],
+        // 分类计数：社区 / 研究
+        [/^Community \((\d+(?:,\d+)*) tasks\)$/, "社区（$1 个任务）"],
+        [/^Research \((\d+(?:,\d+)*) benchmarks\)$/, "研究（$1 个基准）"],
+        [/^Research \((\d+(?:,\d+)*) tasks\)$/, "研究（$1 个任务）"],
+        // 页面计数
+        [/^Members \((\d+(?:,\d+)*)\)$/, "成员（$1）"],
+        [/^Comments \((\d+(?:,\d+)*)\)$/, "评论（$1）"],
+        [/^Discussion \((\d+(?:,\d+)*)\)$/, "讨论（$1）"],
+        [/^Code \((\d+(?:,\d+)*)\)$/, "代码（$1）"],
+        [/^Notebooks \((\d+(?:,\d+)*)\)$/, "笔记本（$1）"],
+        [/^Followers \((\d+(?:,\d+)*)\)$/, "关注者（$1）"],
+        [/^Following \((\d+(?:,\d+)*)\)$/, "正在关注（$1）"],
+        [/^Competitions \((\d+(?:,\d+)*)\)$/, "比赛（$1）"],
+        [/^Datasets \((\d+(?:,\d+)*)\)$/, "数据集（$1）"],
+        // 搜索
+        [/^(\d+(?:,\d+)*) total results$/, "共 $1 条结果"],
+        [/^(\d+(?:,\d+)*) Results$/, "$1 条结果"],
+        [/^See all \(([\d,]+)\)$/, "查看全部（$1）"],
+        [/^Other \((\d+(?:,\d+)*)\)$/, "其他（$1）"],
+        [/^a day 前$/, "1 天前"],
+        [/^a month 前$/, "1 个月前"],
+        [/^a year 前$/, "1 年前"],
+        [/^· Last Updated$/, "· 最后更新"],
+        // 欢迎语（带用户名）
+        [/^Welcome, (.+)!$/, "欢迎，$1！"],
+        // 估算时间
+        [/^Estimated time: (.+) hours$/, "预计时间：$1 小时"],
+        // 其他动态
+        [/^Join (\d+)K monthly users$/, "加入 $1K 月度用户"],
+        [/^Research \((\d+(?:,\d+)*) task\)$/, "研究（$1 个任务）"],
+        [/^a day ago$/i, "1 天前"],
+        [/^Part (\d+): (.+)$/, "第 $1 部分：$2"],
+        // 侧边栏配额动态
+        [/^(\d+)h available of (\d+)h$/, "$1 小时可用，共 $2 小时"],
+        [/^Daily: \$([\d.]+) available of \$([\d.]+)$/, "每日：$1 可用，共 $2"],
+        [/^Monthly: \$([\d.]+) available of \$([\d.]+)$/, "每月：$1 可用，共 $2"],
+        [/^Loaded (\d+) featured challenges$/, "已加载 $1 个精选挑战"],
+        [/^Loaded (\d+) recent community updates\.$/, "已加载 $1 条近期社区更新"],
+        // 动态时间：完整单词单位（minutes/seconds/hours）+ 中文"前"后缀
+        [/^(\d+) minutes 前$/, "$1 分钟前"],
+        [/^(\d+) minutes? ago$/i, "$1 分钟前"],
+        [/^(\d+) minutes?$/, "$1 分钟"],
+        [/^(\d+) seconds? ago$/i, "$1 秒前"],
+        [/^(\d+) seconds?$/, "$1 秒"],
+        [/^(\d+) hours? 前$/, "$1 小时前"],
+        // 动态时间：缩写单位（s/h/m/d 等）+ 中文"前"后缀
+        [/^(\d+)s 前$/, "$1 秒前"],
+        [/^(\d+)s ago$/i, "$1 秒前"],
+        [/^(\d+)s$/, "$1 秒"],
+        // 动态等级进度：百分比 + to + 等级词
+        [/^(\d+)% to (.+)$/, "$1% 至 $2"],
+        // 动态笔记本 @ 提及
+        [/^notebook, @(.+)!$/, "笔记本，@$1！"],
+        // 动态 tooltip 时间戳：Thu Aug 27 2026 08:49:55 GMT+0800 (中国标准时间)
+        [/^[A-Z][a-z]{2} [A-Z][a-z]{2} (\d{1,2}) (\d{4}) (\d{2}:\d{2}:\d{2}) GMT([+-]\d{4})/, "$2年 $1日 $3 GMT$4"],
+        // 动态事件计数：0 Active Events / 1 Active Events
+        [/^(\d+) Active Events$/, "$1 个进行中的事件"],
+        // 配额金额片段：$10.00 available of $10.00（拆分节点），保留 $ 符号
+        [/^(\$[\d.]+) available of (\$[\d.]+)$/, "$1 可用，共 $2"],
+      ],
+selector: [],
+      title: {
+        static: {
+          "Kaggle: The World's AI Proving Ground": "Kaggle：全球 AI 试验场",
+          "Kaggle Competitions": "Kaggle 比赛",
+          "Titanic - Machine Learning from Disaster | Kaggle": "泰坦尼克号 - 灾难中的机器学习 | Kaggle",
+        },
+        regexp: [
+          [/^Kaggle: The World's AI Proving Ground$/, "Kaggle：全球 AI 试验场"],
+          [/^(.*) \| Kaggle$/, "$1 | Kaggle"],
+        ],
+      },
+    },
+  };
+
+  /* ========================================================================
+   *  配置
+   * ======================================================================== */
+  const CONFIG = {
+    LANG: "zh-CN",
+    PAGE_PATTERNS: [
+      ["home", /^\/$/, /^\/(\?.*)?$/],
+      ["competitions", /^\/competitions\/?$/, /^\/competitions(\?.*)?$/],
+      ["competition-detail", /^\/competitions\/[^/]+/, /^\/c\/[^/]+/],
+      ["datasets", /^\/datasets\/?$/, /^\/datasets(\?.*)?$/],
+      ["dataset-detail", /^\/datasets\/[^/]+\/[^/]+/, /^\/datasets\//],
+      ["code", /^\/code\/?$/, /^\/code(\?.*)?$/],
+      ["notebook-detail", /^\/code\/[^/]+\/[^/]+/, /^\/code\//],
+      ["models", /^\/models\/?$/, /^\/models(\?.*)?$/],
+      ["model-detail", /^\/models\/[^/]+\/[^/]+/, /^\/models\//],
+      ["discussions", /^\/discussions/, /^\/discussions/],
+      ["leaderboard", /leaderboard/, /leaderboard/],
+      ["profile", /^\/[^/]+$/, /^\/[^/]+$/],
+    ],
+  };
+
+  const State = {
+    currentURL: window.location.href,
+    pageConfig: null,
+    observer: null,
+    features: {
+      enableRegExp: true,
+      enableTransAttr: true,
+    },
+  };
+
+  /* ========================================================================
+   *  工具函数
+   * ======================================================================== */
+  // 安全包装：捕获异常，避免单个错误中断整个脚本
+  function safe(fn, label) {
+    return function (...args) {
+      try {
+        return fn.apply(this, args);
+      } catch (err) {
+        console.error(`[Kaggle-zh] ${label} 出错:`, err);
+      }
+    };
+  }
+
+  /* ========================================================================
+   *  启动
+   * ======================================================================== */
+  function init() {
+    setupMenuCommands();
+    setupUrlDetection();
+    setupInitTrans();
+  }
+
+  // 初始化翻译：等待 body 就绪后开始监听 DOM
+  function setupInitTrans() {
+    function doInit() {
+      setupMutationObserver();
+      traverseNode(document.body);
+      transBySelector();
+      transTitle();
+    if (_reTranslateTimer) clearInterval(_reTranslateTimer);
+    _reTranslateTimer = setInterval(() => { if (document.body) traverseNode(document.body); }, 3000);
+    }
+    const waitBody = () => {
+      if (document.body) {
+        doInit();
+      } else {
+        setTimeout(waitBody, 100);
+      }
+    };
+    waitBody();
+  }
+
+  /* ========================================================================
+   *  菜单命令
+   * ======================================================================== */
+let _reTranslateTimer = null;
+  let menuIds = [];
+  function setupMenuCommands() {
+    menuIds.forEach((id) => GM_unregisterMenuCommand(id));
+    menuIds = [
+      GM_registerMenuCommand(
+        `${State.features.enableRegExp ? "禁用" : "启用"} 正则翻译`,
+        () => {
+          State.features.enableRegExp = !State.features.enableRegExp;
+          setupMenuCommands();
+        }
+      ),
+      GM_registerMenuCommand(
+        `${State.features.enableTransAttr ? "禁用" : "启用"} 属性翻译`,
+        () => {
+          State.features.enableTransAttr = !State.features.enableTransAttr;
+          setupMenuCommands();
+        }
+      ),
+    ];
+  }
+
+  /* ========================================================================
+   *  URL 路由检测（SPA）
+   * ======================================================================== */
+  let _lastURL = window.location.href;
+  function setupUrlDetection() {
+    const origPush = history.pushState;
+    const origReplace = history.replaceState;
+    history.pushState = function (...args) {
+      const result = origPush.apply(this, args);
+      handleURLChange();
+      return result;
+    };
+    history.replaceState = function (...args) {
+      const result = origReplace.apply(this, args);
+      handleURLChange();
+      return result;
+    };
+    window.addEventListener("popstate", handleURLChange);
+  }
+
+  function handleURLChange() {
+    const url = window.location.href;
+    if (url !== _lastURL) {
+      _lastURL = url;
+      State.currentURL = url;
+      updatePageConfig();
+      setupMutationObserver();
+      traverseNode(document.body);
+      transBySelector();
+      transTitle();
+    if (_reTranslateTimer) clearInterval(_reTranslateTimer);
+    _reTranslateTimer = setInterval(() => { if (document.body) traverseNode(document.body); }, 3000);
+    }
+  }
+
+  // 根据 URL 路径判断页面类型
+  function detectPageType() {
+    const pathname = window.location.pathname;
+    for (const [type, ...patterns] of CONFIG.PAGE_PATTERNS) {
+      for (const pattern of patterns) {
+        if (pattern.test(pathname)) return type;
+      }
+    }
+    return "public";
+  }
+
+  // 构建当前页面的翻译配置
+  function buildPageConfig(pageType) {
+    const lang = I18N[CONFIG.LANG];
+    const page = lang[pageType] || {};
+    return {
+      staticDict: {
+        ...(lang.public?.static || {}),
+        ...(page.static || {}),
+      },
+      regexpRules: [
+        ...(lang.public?.regexp || []),
+        ...(page.regexp || []),
+      ],
+      transSelectors: [
+        ...(lang.public?.selector || []),
+        ...(page.selector || []),
+      ],
+      titleStatic: {
+        ...(lang.public?.title?.static || {}),
+        ...(page.title?.static || {}),
+      },
+      titleRegexp: [
+        ...(lang.public?.title?.regexp || []),
+        ...(page.title?.regexp || []),
+      ],
+      ignoreSelectors: [
+        ...(I18N.conf?.ignoreSelectors?.["*"] || []),
+        ...(I18N.conf?.ignoreSelectors?.[pageType] || []),
+      ],
+      characterData:
+        I18N.conf?.characterDataPages?.includes(pageType) || false,
+    };
+  }
+
+  function updatePageConfig() {
+    const newType = detectPageType();
+    State.pageType = newType;
+    State.pageConfig = buildPageConfig(newType);
+  }
+
+  /* ========================================================================
+   *  MutationObserver（监听 DOM 变化）
+   * ======================================================================== */
+  function setupMutationObserver() {
+    if (State.observer) State.observer.disconnect();
+    State.observer = new MutationObserver(
+      safe((mutations) => {
+        const cur = window.location.href;
+        if (cur !== State.currentURL) return;
+        processMutations(mutations);
+      }, "MutationObserver")
+    );
+    State.observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: State.pageConfig?.characterData || false,
+      attributes: true,
+      attributeFilter: ["placeholder", "title", "aria-label", "value"],
+    });
+  }
+
+  // 处理批量 DOM 变更，提取需要翻译的顶层节点
+  function processMutations(mutations) {
+    const targets = new Set();
+    for (const { target, addedNodes, type } of mutations) {
+      if (type === "childList") {
+        for (const node of addedNodes) {
+          const parent =
+            node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+          if (parent) targets.add(parent);
+        }
+      } else if (type === "attributes") {
+        targets.add(target);
+      } else if (type === "characterData" && State.pageConfig?.characterData) {
+        const parent = target?.parentElement;
+        if (parent) targets.add(parent);
+      }
+    }
+    const topNodes = [];
+    for (const node of targets) {
+      let ancestor = node.parentElement,
+        isChild = false;
+      while (ancestor) {
+        if (targets.has(ancestor)) {
+          isChild = true;
+          break;
+        }
+        ancestor = ancestor.parentElement;
+      }
+      if (!isChild) topNodes.push(node);
+    }
+    for (const node of topNodes) traverseNode(node);
+  }
+
+  // 遍历节点，翻译文本节点和元素属性
+  function traverseNode(root) {
+    const ignore = (el) => {
+      for (const sel of State.pageConfig?.ignoreSelectors || []) {
+        try {
+          if (el.matches(sel) || el.closest(sel)) return true;
+        } catch (_) {}
+      }
+      return false;
+    };
+    if (ignore(root)) return;
+    const walker = document.createTreeWalker(
+      root,
+      NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT,
+      {
+        acceptNode(node) {
+          if (node.nodeType === Node.ELEMENT_NODE) {
+            return ignore(node)
+              ? NodeFilter.FILTER_REJECT
+              : NodeFilter.FILTER_ACCEPT;
+          }
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      }
+    );
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeType === Node.ELEMENT_NODE) handleElementNode(node);
+      else if (node.nodeType === Node.TEXT_NODE) handleTextNode(node);
+    }
+  }
+
+  function handleTextNode(node) {
+    if (node.length > 3000) return;
+    const result = transText(node.textContent);
+    if (result) node.textContent = result;
+  }
+
+  function handleElementNode(node) {
+    const tag = node.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA") {
+      if (["button", "submit", "reset"].includes(node.type))
+        transElementAttr(node, "value");
+      else transElementAttr(node, "placeholder");
+      return;
+    }
+    if (tag === "BUTTON") {
+      transElementAttr(node, "title");
+      return;
+    }
+    if (tag === "A" || tag === "SPAN") transElementAttr(node, "title");
+    if (node.hasAttribute("aria-label")) transElementAttr(node, "aria-label");
+  }
+
+  /* ========================================================================
+   *  翻译
+   * ======================================================================== */
+  function transText(text) {
+    if (!text || typeof text !== "string") return false;
+    if (
+      /^[\s0-9]*$/.test(text) ||
+      /^[一-龥　-〿＀-￯]+$/.test(text) ||
+      !/[a-zA-Z]/.test(text)
+    )
+      return false;
+    const trimmed = text.trim();
+    const cleaned = trimmed.replace(/[\s\xa0]+/g, " ");
+    const result = fetchTransResult(cleaned);
+    if (result && result !== cleaned) return text.replace(trimmed, result);
+    return false;
+  }
+
+  function fetchTransResult(text) {
+    if (!State.pageConfig) {
+      console.log("[Kaggle-zh] 无 pageConfig");
+      return false;
+    }
+    const staticHit = State.pageConfig.staticDict[text];
+    if (typeof staticHit === "string") return staticHit;
+    if (State.features.enableRegExp) {
+      for (const [pattern, replacement] of State.pageConfig.regexpRules) {
+        const result = text.replace(pattern, replacement);
+        if (result !== text) return result;
+      }
+    }
+    return false;
+  }
+
+  function transElementAttr(target, attr) {
+    if (!State.features.enableTransAttr) return;
+    const text = target[attr];
+    if (!text) return;
+    const result = transText(text);
+    if (result) target[attr] = result;
+  }
+
+  function transBySelector() {
+    if (!State.pageConfig?.transSelectors) return;
+    for (const [selector, result] of State.pageConfig.transSelectors) {
+      try {
+        const el = document.querySelector(selector);
+        if (el && el.textContent !== result) el.textContent = result;
+      } catch (_) {}
+    }
+  }
+
+  function transTitle() {
+    if (!State.pageConfig) return;
+    const title = document.title;
+    const staticHit = State.pageConfig.titleStatic[title];
+    if (staticHit) {
+      document.title = staticHit;
+      return;
+    }
+    if (State.features.enableRegExp) {
+      for (const [pattern, replacement] of State.pageConfig.titleRegexp) {
+        const result = title.replace(pattern, replacement);
+        if (result !== title) {
+          document.title = result;
+          return;
+        }
+      }
+    }
+  }
+
+  /* ========================================================================
+   *  启动
+   * ======================================================================== */
+  updatePageConfig();
+  init();
+})(window, document);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
