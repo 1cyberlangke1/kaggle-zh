@@ -1301,6 +1301,23 @@
         "KerasHub Model Publishing Guide": "KerasHub 模型发布指南",
         "Preset name": "预设名称",
         "Apache 2 License": "Apache 2.0 许可证",
+
+        // ===== 比赛详情页 GUI 框架词条（Playwright 实测残留，非内容）=====
+        "Awards Points & Medals": "奖项积分与奖牌",
+        "Code Competition FAQ": "代码比赛常见问题",
+        "Merger & Entry": "合并与参赛",
+        "Featured Code Competition": "精选代码比赛",
+        "Research Code Competition": "研究代码比赛",
+        "This is a Code Competition": "这是一个代码比赛",
+        "Winners announcement": "获奖者公告",
+        "What you need to know:": "你需要知道：",
+        "Quota usage": "配额使用情况",
+        "IMPORTANT:": "重要：",
+        "NOTE:": "注意：",
+        "Working Note Awards": "工作笔记奖",
+        "Working Note Judging Criteria": "工作笔记评审标准",
+        "Public leaderboard": "公开排行榜",
+        "Private leaderboard": "私有排行榜",
       },
             regexp: [
         // 动态时间：X ago / X to go / 缩写时间
