@@ -1266,6 +1266,11 @@
         // ===== 拆分节点词条：React 把 "0 Active Events" 拆成 "0" + "Active Events"（Playwright 实测）=====
         "Active Events": "进行中的事件",
 
+        // ===== 拆分节点词条：React 把 "0 Active Events" 进一步拆成 "0" + " Active" + "Events" 三个节点（主人实测）=====
+        // " Active" trim 后是 "Active"，"Events" 是独立节点
+        "Active": "进行中的",
+        "Events": "事件",
+
         // ===== /cookies Cookie 政策页 GUI 描述（Playwright 实测残留）=====
         "Another feature of Google Chrome is its": "Google Chrome 的另一个特性是它的",
         "Category of Use": "使用类别",
