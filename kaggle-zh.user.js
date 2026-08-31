@@ -1340,6 +1340,7 @@
         documentation: "文档",
         "Introducing Community Hackathons": "介绍社区黑客松",
         "Competition Options": "比赛选项",
+        Kudos: "赞赏",
 
         // ===== 组织页 GUI 描述（Playwright 实测残留）=====
         "The world's largest ML community": "全球最大的机器学习社区",
