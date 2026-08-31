@@ -2,7 +2,7 @@
 
 个人自用 Kaggle 界面中文化 Tampermonkey 脚本。
 
-> 灵感来源：[maboloshi/github-chinese](https://github.com/maboloshi/github-chinese) 与 [huggingface-zh](../huggingface-zh)
+> 灵感来源：[maboloshi/github-chinese](https://github.com/maboloshi/github-chinese)
 
 ## 功能
 
