@@ -211,6 +211,7 @@
         OK: "确定",
         Confirm: "确认",
         "Skip to": "跳转到",
+        "Kaggle Benchmarks": "Kaggle 基准测试",
 
         // 比赛详情页
         "Join Competition": "加入比赛",
