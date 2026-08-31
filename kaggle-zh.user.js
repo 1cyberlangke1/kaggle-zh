@@ -246,8 +246,9 @@
         "A Last Word on Kaggle Notebooks": "关于 Kaggle 笔记本的最终说明",
         "Getting Started Prediction Competition": "入门预测比赛",
         "Game Arena": "游戏基准测试",
-        "House Prices - Advanced Regression Techniques": "房价预测 - 高级回归技术",
-        "Titanic - Machine Learning from Disaster": "泰坦尼克号 - 灾难中的机器学习",
+        "Introducing Hackathons": "介绍黑客松",
+        "Tackle real-world AI challenges to sharpen your skills and build a standout portfolio":
+          "应对真实世界的 AI 挑战，磨练技能并打造出众的作品集",
 
         // 数据集详情页
         "About Dataset": "关于数据集",
@@ -728,7 +729,6 @@
         "Join a conversation": "加入对话",
         Simulations: "模拟",
         Swag: "周边",
-        "Titanic competition": "泰坦尼克号比赛",
         "Usability Rating:": "可用性评分：",
         Usability: "可用性",
         Type: "类型",
@@ -1332,6 +1332,14 @@
         "Profile visibility": "个人资料可见性",
         "Post type": "帖子类型",
         "Search Your Work": "搜索你的作品",
+        // ===== /competitions 输入框提示（Playwright 实测残留）=====
+        "Search competitions": "搜索比赛",
+        "Filter is added": "已添加筛选",
+        "Scroll right": "向右滚动",
+        "Train bots to navigate environments": "训练机器人导航环境",
+        documentation: "文档",
+        "Introducing Community Hackathons": "介绍社区黑客松",
+        "Competition Options": "比赛选项",
 
         // ===== 组织页 GUI 描述（Playwright 实测残留）=====
         "The world's largest ML community": "全球最大的机器学习社区",
@@ -1716,8 +1724,6 @@
         static: {
           "Kaggle: The World's AI Proving Ground": "Kaggle：全球 AI 试验场",
           "Kaggle Competitions": "Kaggle 比赛",
-          "Titanic - Machine Learning from Disaster | Kaggle":
-            "泰坦尼克号 - 灾难中的机器学习 | Kaggle",
         },
         regexp: [
           [/^Kaggle: The World's AI Proving Ground$/, "Kaggle：全球 AI 试验场"],
