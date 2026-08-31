@@ -1142,6 +1142,10 @@
         "Risks identified and mitigations:": "已识别的风险与缓解措施：",
         "The project focuses on:": "项目聚焦于：",
         "This final dataset is ready for:": "此最终数据集适用于：",
+
+        // ===== 拆分节点词条：React 把短语拆成多个文本节点（Playwright 实测）=====
+        "days": "天",
+        "to": "至",
       },
             regexp: [
         // 动态时间：X ago / X to go / 缩写时间
