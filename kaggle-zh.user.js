@@ -1134,6 +1134,14 @@
         "Daily:": "每日：",
         "Monthly:": "每月：",
         "New Badge Received": "收到新徽章",
+
+        // ===== 模型详情页 / 数据集详情页 GUI 描述（Playwright 实测残留）=====
+        "Terms of Use": "使用条款",
+        "Well-documented": "文档完善",
+        "Well-maintained": "维护良好",
+        "Risks identified and mitigations:": "已识别的风险与缓解措施：",
+        "The project focuses on:": "项目聚焦于：",
+        "This final dataset is ready for:": "此最终数据集适用于：",
       },
             regexp: [
         // 动态时间：X ago / X to go / 缩写时间
