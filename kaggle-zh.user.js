@@ -1146,6 +1146,18 @@
         // ===== 拆分节点词条：React 把短语拆成多个文本节点（Playwright 实测）=====
         "days": "天",
         "to": "至",
+
+        // ===== /settings 身份验证 / 主题 / 成就公开显示 描述文本 =====
+        "You've verified your identity using Persona, and can join competitions that require identity verification. If you remove this data from Persona, you'll need to verify again to join those competitions.": "你已使用 Persona 验证身份，可以参加需要身份验证的比赛。如果从 Persona 中移除这些数据，你需要重新验证才能参加这些比赛。",
+        "Choose your Kaggle UI theme below.": "在下方选择你的 Kaggle UI 主题。",
+        "We recognize user achievements through the systems of Tiers, Medals, and Rankings. If you prefer not to have these displayed publicly on your profile and elsewhere, you can opt out.": "我们通过等级、奖牌和排名系统认可用户成就。如果你不想在个人资料及其他地方公开显示这些，可以选择退出。",
+
+        // ===== /settings/notifications 通知偏好描述文本 =====
+        "Updates from Kaggle like new competitions, courses and features": "来自 Kaggle 的更新，如新比赛、课程和功能",
+        "Updates on your work or things you follow": "关于你作品或你关注内容的更新",
+
+        // ===== 排行榜页描述文本 =====
+        "This live leaderboard shows the absolute best data scientists on Kaggle. Each category on Kaggle has its own leaderboard and point system. A Kaggler must be an Expert tier or higher to be ranked for that category": "这个实时排行榜展示 Kaggle 上最顶尖的数据科学家。Kaggle 的每个类别都有自己的排行榜和积分系统。Kaggler 必须达到专家或更高等级才能在该类别中排名。",
       },
             regexp: [
         // 动态时间：X ago / X to go / 缩写时间
