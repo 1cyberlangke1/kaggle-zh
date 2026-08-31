@@ -1198,6 +1198,9 @@
         "8.00 or higher": "8.00 或更高",
         "9.00 or higher": "9.00 或更高",
         "Scientific and scholarly challenges": "科学与学术挑战",
+
+        // ===== 侧边栏/导航：menu 标签（Playwright 实测残留）=====
+        "menu": "菜单",
       },
             regexp: [
         // 动态时间：X ago / X to go / 缩写时间
