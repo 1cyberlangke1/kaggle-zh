@@ -1366,39 +1366,30 @@
         "Be patient. Be friendly.": "保持耐心，友善待人。",
         "Bigotry is not allowed.": "不允许偏执行为。",
         "Harassment and threats are unacceptable.": "骚扰和威胁是不可接受的。",
-        "Discuss and respect ideas. Don’t make it personal.":
-          "讨论并尊重观点，不要针对个人。",
+        "Discuss and respect ideas. Don’t make it personal.": "讨论并尊重观点，不要针对个人。",
         "Keep it professional.": "保持专业。",
-        "Don’t try to manipulate the progression system.":
-          "不要试图操纵等级系统。",
+        "Don’t try to manipulate the progression system.": "不要试图操纵等级系统。",
         // 发帖准则
-        "Aligns with the purpose of the forum you are posting in":
-          "符合你发帖所在论坛的目的",
+        "Aligns with the purpose of the forum you are posting in": "符合你发帖所在论坛的目的",
         "Is not plagiarized and includes citations to any references used":
           "不是抄袭的，并包含对所使用参考的引用",
         "Is written and assembled by you": "由你编写和整理",
         "Is on-topic and offers genuine value to other Kagglers (i.e. spam of any kind is not allowed)":
           "主题相关并对其他 Kaggle 用户有真正的价值（即不允许任何形式的垃圾信息）",
         "Is not highly similar to an existing post": "与现有帖子不高度相似",
-        "Guidelines for on-topic and relevant content":
-          "关于主题相关内容的准则",
+        "Guidelines for on-topic and relevant content": "关于主题相关内容的准则",
         "It is appropriate to share lists, articles, how-tos, industry advice, etc. in the forums, so long as your post:":
           "在论坛中分享列表、文章、操作指南、行业建议等是合适的，只要你的帖子：",
-        "In any other way violate the Community Guidelines":
-          "以任何其他方式违反社区准则",
+        "In any other way violate the Community Guidelines": "以任何其他方式违反社区准则",
         // 自我推广
-        "Creating a public portfolio of one’s own work":
-          "创建自己作品的公开作品集",
-        "Publishing assets associated with a research publication":
-          "发布与研究出版物相关的资产",
+        "Creating a public portfolio of one’s own work": "创建自己作品的公开作品集",
+        "Publishing assets associated with a research publication": "发布与研究出版物相关的资产",
         "Serving as educational content for data science, AI, and ML learners":
           "作为数据科学、AI 和 ML 学习者的教育内容",
         "Sharing new and innovative works for the community to explore and use":
           "分享新颖创新的作品供社区探索和使用",
-        "Spelling and grammar checks and/or edits":
-          "拼写和语法检查及/或编辑",
-        "Translating original content to another language":
-          "将原始内容翻译成另一种语言",
+        "Spelling and grammar checks and/or edits": "拼写和语法检查及/或编辑",
+        "Translating original content to another language": "将原始内容翻译成另一种语言",
         "Posts in the Accomplishments forums": "成就论坛中的帖子",
         "There are a few exceptions where linking to your own content is allowed:":
           "有少数例外允许链接到自己的内容：",
@@ -1418,16 +1409,13 @@
           "每个问题每位用户可提交一份举报。重复举报将被拒绝。",
         "If you find content that you think violates applicable local law,":
           "如果你发现你认为违反适用当地法律的内容，",
-        "Remove or limit the visibility of the material":
-          "删除或限制该材料的可见性",
+        "Remove or limit the visibility of the material": "删除或限制该材料的可见性",
         "Report illegal materials to appropriate law enforcement authorities":
           "向相应的执法机构举报非法材料",
         "Temporarily or permanently suspend your access to Kaggle.com":
           "暂时或永久暂停你对 Kaggle.com 的访问",
-        "Have a question? Reach out to Kaggle through the":
-          "有疑问？通过以下方式联系 Kaggle",
-        "These guidelines apply to all user communication on":
-          "这些准则适用于所有用户的沟通，",
+        "Have a question? Reach out to Kaggle through the": "有疑问？通过以下方式联系 Kaggle",
+        "These guidelines apply to all user communication on": "这些准则适用于所有用户的沟通，",
         // 建议
         "We display dataset and model recommendations to help you find quality resources for your next real-world ML project. Kaggle selects these recommendations based":
           "我们展示数据集和模型推荐，帮助您为下一个真实世界的 ML 项目找到优质资源。Kaggle 根据以下条件选择这些推荐",
@@ -1438,8 +1426,7 @@
         "Updated March 4, 2026 |": "更新于 2026 年 3 月 4 日 |",
         "Instead of ...": "而不是 ...",
         "Try ...": "尝试 ...",
-        "Follows the AI-generated content guidelines below:":
-          "遵循下面的 AI 生成内容指南：",
+        "Follows the AI-generated content guidelines below:": "遵循下面的 AI 生成内容指南：",
         "Building solutions to Competitions using libraries and tools designed for modeling, data processing, and coding tasks respectively":
           "分别使用建模、数据处理和编码任务设计的库和工具构建比赛解决方案",
         // ===== /community-guidelines 长段落正文（Playwright 实测完整文本节点）=====
@@ -1522,6 +1509,153 @@
           "我们展示数据集和模型推荐，帮助你为下一个真实世界的机器学习项目找到优质资源。Kaggle 根据若干受欢迎指标（例如上传日期、下载次数）来选择这些推荐。为确定热门内容，我们分析特定数据集或模型的点击和下载等聚合信号。这些信号不会识别我们的用户个人身份。基于这些信号，我们能够展示对数据集或模型的普遍兴趣。这些推荐并非针对我们的用户个性化。",
         "Recommendations are built on the simple principle of reflecting community interest in a particular dataset or model. In general, we analyze in a certain moment in time primarily the datasets’ and models’ recency and popularity to make recommendations. Recommendations are not a guarantee of quality or suitability to your particular situation–you should always perform your own evaluation of datasets and models for your project.":
           "推荐建立在反映社区对特定数据集或模型兴趣的简单原则之上。一般来说，我们在某个时间点主要分析数据集和模型的新近度和受欢迎程度来做出推荐。推荐并不保证质量或适合你的特定情况——你应该始终为你的项目自行评估数据集和模型。",
+        // ===== /edu 页官方 GUI/文案（Playwright 实测，用户生成内容不翻）=====
+        "Anyone can now create course content leveraging Kaggle resources and Colab's editor.":
+          "现在任何人都可以利用 Kaggle 资源和 Colab 编辑器创建课程内容。",
+        "Classroom competitions": "课堂比赛",
+        "Classroom groups": "课堂群组",
+        "Colab Notebooks": "Colab 笔记本",
+        "Colab benefits:": "Colab 优势：",
+        "Colab offers a no-cost, cloud-based Jupyter notebook environment, easy sharing via Google Drive, and access to compute at no cost.":
+          "Colab 提供免费、基于云的 Jupyter 笔记本环境，可通过 Google Drive 轻松共享，并可免费使用计算资源。",
+        "Combined benefit:": "综合优势：",
+        "Community Competition": "社区比赛",
+        "Create competition": "创建比赛",
+        "Create course content using Kaggle and Colab": "使用 Kaggle 和 Colab 创建课程内容",
+        "Create flexible, notebook-based assignments for an engaging learning experience.":
+          "创建灵活的、基于笔记本的作业，带来引人入胜的学习体验。",
+        "Create group": "创建群组",
+        "Create notebook": "创建笔记本",
+        "Dataset Hosting": "数据集托管",
+        "Discussion Forums": "讨论论坛",
+        "Easily manage your classroom group on Kaggle and invite students to the platform. Sharing content with your class is seamless.":
+          "轻松管理 Kaggle 上的课堂群组并邀请学生加入平台。与你的班级共享内容无缝衔接。",
+        "Educators can create engaging and practical learning experiences that prepare students for real-world data science challenges. Students can use Colab to develop and test their models on Kaggle datasets, participate in competitions, and share their work with the community.":
+          "教育工作者可以创建引人入胜且实用的学习体验，为真实世界的数据科学挑战做好准备。学生可以使用 Colab 在 Kaggle 数据集上开发和测试模型、参加比赛，并与社区分享作品。",
+        "Engage students with assignments leveraging Kaggle's powerful competitions platform.":
+          "利用 Kaggle 强大的比赛平台，通过作业吸引学生参与。",
+        "Example Course Content": "示例课程内容",
+        "Flexible Content Options": "灵活的内容选项",
+        "Group Management": "群组管理",
+        "How can I use Colab for interactive lectures?": "我该如何使用 Colab 进行交互式授课？",
+        "How can I use Kaggle Datasets in my curriculum?": "我该如何在课程中使用 Kaggle 数据集？",
+        "How can I use Kaggle Notebooks for teaching": "我该如何使用 Kaggle 笔记本进行教学",
+        "How do I create a class competition on Kaggle?": "我该如何在 Kaggle 上创建课堂比赛？",
+        "How do I share Colab notebooks with my students?": "我该如何与学生共享 Colab 笔记本？",
+        "Integrate Kaggle datasets into your curriculum by selecting relevant data, designing engaging assignments like EDA and modeling, and providing structure with starter notebooks and clear criteria. Kaggle is home to nearly half a million public datasets, so it's easy to find useful data on nearly any topic.":
+          "通过选择相关数据、设计像 EDA 和建模这样引人入胜的作业、提供入门笔记本和清晰标准的结构，将 Kaggle 数据集整合到你的课程中。Kaggle 拥有近 50 万个公共数据集，因此很容易找到几乎任何主题的有用数据。",
+        "Integrate Kaggle's datasets and competitions with Colab's interactive coding environment for data-rich educational experiences.":
+          "将 Kaggle 的数据集和比赛与 Colab 的交互式编码环境结合，带来数据丰富的教育体验。",
+        "Kaggle Course Content Features": "Kaggle 课程内容特性",
+        "Kaggle benefits:": "Kaggle 优势：",
+        "Kaggle provides access to real world datasets and models, collaboration and community support. Kaggle Community competition is a great way to host classroom assignments which offers custom evaluation metrics, real time submission scoring, leaderboard, and more, all at no cost .":
+          "Kaggle 提供真实世界数据集和模型的访问、协作和社区支持。Kaggle 社区比赛是托管课堂作业的绝佳方式，提供自定义评估指标、实时提交评分、排行榜等，而且全部免费。",
+        "Kaggle's Public Resources": "Kaggle 的公共资源",
+        "Learn how to use our self-service platform and explore the options available to you":
+          "了解如何使用我们的自助平台并探索可用的选项",
+        "Model Hosting": "模型托管",
+        "No Cost": "免费",
+        "Notebook assignments": "笔记本作业",
+        "Reproducable Results": "可复现结果",
+        "See example course content": "查看示例课程内容",
+        "Select and build your course content using Kaggle's extensive library of public datasets, models, and notebooks, or upload your own materials.":
+          "使用 Kaggle 丰富的公共数据集、模型和笔记本库选择和构建课程内容，或上传你自己的材料。",
+        "Self-Service Setup": "自助设置",
+        "Set up a private competition on Kaggle, upload data, configure evaluation, and invite students via a unique URL. Monitor the leaderboard and discussions, and after the competition, discuss solutions and provide feedback.":
+          "在 Kaggle 上设置私人比赛、上传数据、配置评估，并通过唯一 URL 邀请学生。监控排行榜和讨论，比赛结束后讨论解决方案并提供反馈。",
+        "Simple Course Creation & Sharing": "简单的课程创建与共享",
+        "To create a class competition on Kaggle, define the problem, choose/create a dataset, determine the evaluation metric, and write a clear description.":
+          "要在 Kaggle 上创建课堂比赛，需定义问题、选择/创建数据集、确定评估指标，并编写清晰的描述。",
+        "What are some resources for getting started?": "有哪些入门资源？",
+        "Why create course content on Kaggle?": "为什么要在 Kaggle 上创建课程内容？",
+        "Why should educators use Kaggle and Colab?": "为什么教育工作者应该使用 Kaggle 和 Colab？",
+        "You can share Colab notebooks via a link just like any other document in Google Drive, granting students edit access directly (with caution), or granting them viewing permission so that they can make their own copy. Alternatively, share with specific individuals or groups by email for more controlled permissions. These methods facilitate distribution and collaboration in your classroom.":
+          "你可以像共享 Google 驱动器中的任何其他文档一样通过链接共享 Colab 笔记本，直接授予学生编辑权限（需谨慎），或授予他们查看权限以便他们可以制作自己的副本。或者，通过电子邮件与特定个人或群组共享，以获得更可控的权限。这些方法便于在你的课堂上分发和协作。",
+        "· Kaggle Documentation:": "· Kaggle 文档：",
+        "· Kaggle Learn:": "· Kaggle 学习：",
+        "· Teaching with Colab:": "· 使用 Colab 教学：",
+        "Control access to your course content and simplify sharing with students on Kaggle.":
+          "控制课程内容的访问权限，并简化与 Kaggle 学生的共享。",
+        "Kaggle Notebooks offer a no-cost, web-based platform for coding and data analysis, ideal for classroom use as they require no installation and provide computational resources. Instructors can create stable and reproducible interactive learning materials, assign coding exercises and data projects with readily available datasets, and facilitate collaboration among students. This environment streamlines coursework, promotes hands-on learning, and exposes students to real-world data science practices.":
+          "Kaggle 笔记本提供免费、基于网页的编码和数据分析平台，非常适合课堂使用，因为它们无需安装并提供计算资源。教师可以创建稳定、可复现的互动学习材料，分配编码练习和数据项目，并利用现成的数据集促进学生协作。这个环境简化了课程作业，促进动手学习，并让学生接触真实世界的数据科学实践。",
+        "Colab allows you to create, share, and present interactive lectures featuring rich markdown and html formatting interleaved with interactive coding blocks, enabling rich, self-documenting material that enables live coding and experimentation during lectures. You can present concepts, run code examples, and have students actively participate by modifying and executing code within the notebook. And you can do all of this without any setup or hardware requirements for you or your students.":
+          "Colab 允许你创建、分享和展示交互式课程，其特点是丰富的 markdown 和 html 格式与交互式代码块交错，实现丰富、自文档化的材料，便于课堂上的实时编码和实验。你可以展示概念、运行代码示例，并让学生通过在笔记本内修改和执行代码积极参与。而且这一切都无需你或学生进行任何设置或硬件要求。",
+        // ===== /research-grants 页官方 GUI/文案（Playwright 实测，用户生成内容不翻）=====
+        "A clearly scoped prediction problem": "明确界定的预测问题",
+        "A non-public dataset you are willing to publish": "你愿意发布的非公开数据集",
+        "Allow the winners of your competition to publish their solutions under an open-source license.":
+          "允许你的比赛获胜者以开源许可证发布他们的解决方案。",
+        "Application Due Date": "申请截止日期",
+        "Application Open": "申请开放",
+        "Application Round": "申请轮次",
+        "Application Timeline": "申请时间线",
+        "Applications submitted after the deadline will be considered in the next round. We":
+          "截止日期后提交的申请将在下一轮考虑。我们",
+        "Before applying, confirm you meet all eligibility criteria for the Benchmark Resource Grant Program or the Competition Grant Program.":
+          "申请前，请确认你符合基准资源资助计划或比赛资助计划的所有资格标准。",
+        "Belong to a research institution, university, lab or non-profit organization.":
+          "属于研究机构、大学、实验室或非营利组织。",
+        "Benchmarks Application Form": "基准测试申请表",
+        "Benchmarks Resource Grant Program": "基准测试资源资助计划",
+        "Benefit to the Kaggle community.": "对 Kaggle 社区有益。",
+        "Clearly scoped definition of the intelligence capability you want to measure":
+          "清晰界定你想测量的智能能力",
+        "Commit to open-source publication": "承诺开源发布",
+        "Competitions Application Form": "比赛申请表",
+        "Competitions Research Grant Program": "比赛研究资助计划",
+        "Complexity of the competition or benchmark.": "比赛或基准测试的复杂度。",
+        "Complimentary compute quota": "免费计算配额",
+        "Designed for research teams looking to host an AI competition or hackathon on Kaggle who need prize funding support. Apply to a competition grant in one of these formats:":
+          "专为希望在 Kaggle 上举办 AI 比赛或黑客松、需要奖金资助支持的研究团队设计。以以下格式之一申请比赛资助：",
+        "Designed for researchers building novel benchmarks who need compute power and infrastructure.":
+          "专为构建新颖基准测试、需要计算能力和基础设施的研究人员设计。",
+        "Direct access to Kaggle's product/engineering teams": "直接访问 Kaggle 的产品/工程团队",
+        "Dissemination of machine learning knowledge.": "机器学习知识的传播。",
+        "Domain-specific criteria for what a successful evaluation looks like":
+          "成功评估的领域特定标准",
+        "Eligibility and Selection Criteria": "资格与选择标准",
+        "For institutions hosting AI competitions": "面向举办 AI 比赛的机构",
+        "For researchers working on novel benchmarks": "面向研究新颖基准测试的研究人员",
+        "Ground truth labels for evaluating submitted models": "用于评估提交模型的真实标签",
+        "Have a clear problem statement.": "有清晰的问题陈述。",
+        "Have a competition topic and dataset. (NA for hackathons)":
+          "有比赛主题和数据集。（黑客松不适用）",
+        "Have a data licensing agreement that allows for open/any use/academic use.":
+          "有允许开放/任何使用/学术使用的数据许可协议。",
+        "Have the evaluation metric available.": "有可用的评估指标。",
+        "Have the full dataset ready for review.": "有完整的待审数据集。",
+        "How to apply?": "如何申请？",
+        "If you have:": "如果你拥有：",
+        "Impact on the broader machine learning industry.": "对更广泛的机器学习行业的影响。",
+        "Infrastructure support": "基础设施支持",
+        "Kaggle Benchmarks SDK": "Kaggle 基准测试 SDK",
+        "Kaggle Research Grant Program": "Kaggle 研究资助计划",
+        "Kaggle Writeups": "Kaggle 解析文章",
+        "Kaggle partners with academic institutions, research organizations, and nonprofits to advance state-of-the-art AI research. Our Research Grant program gives research teams essential resources to push the boundaries of what works and what doesn":
+          "Kaggle 与学术机构、研究组织和非营利组织合作，推进最先进的 AI 研究。我们的研究资助计划为研究团队提供关键资源，以突破可行与不可行的边界。",
+        "Licensing of the data and winning model.": "数据和获胜模型的许可。",
+        "Measuring progress toward AGI - Cognitive abilities": "衡量通往 AGI 的进展——认知能力",
+        "Must implement using the": "必须使用以下工具实现",
+        "Notification Date": "通知日期",
+        "Novelty of the topic.": "主题的新颖性。",
+        "Participants build models using Kaggle Notebooks (9 hours CPU runtime), scored on accuracy and ranked on a public leaderboard.":
+          "参与者使用 Kaggle 笔记本（9 小时 CPU 运行时长）构建模型，按准确率评分并在公共排行榜上排名。",
+        "Participants implement benchmarks using the": "参与者使用以下工具实现基准测试",
+        "Prediction Competition": "预测比赛",
+        "Previous examples:": "此前示例：",
+        "Raw or partially-curated dataset as the benchmark foundation (Optional)":
+          "作为基准测试基础的原始或部分整理数据集（可选）",
+        "Specifically for benchmark hackathons:": "特别针对基准测试黑客松：",
+        "Two programs are available.": "提供两个计划。",
+        "We look forward to hearing from you!": "我们期待你的消息！",
+        "What are the eligibility criteria?": "资格标准是什么？",
+        "What are the selection criteria?": "选择标准是什么？",
+        "What you receive": "你将获得",
+        "Willing to implement your benchmark with the Kaggle Benchmarks SDK.":
+          "愿意使用 Kaggle 基准测试 SDK 实现你的基准测试。",
+        "and document methodology via": "并通过以下方式记录方法论",
+        "ll contact you with selection results and next steps after reviewing your application.":
+          "将在审核你的申请后与你联系，告知选择结果和后续步骤。",
 
         // ===== 组织页 GUI 描述（Playwright 实测残留）=====
         "The world's largest ML community": "全球最大的机器学习社区",
@@ -1900,6 +2034,26 @@
         ],
         // /work 系列页：票数 N votes / N vote
         [/^(\d+) votes?$/, "$1 票"],
+        [
+          /^(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})$/,
+          (m, mon, day) => {
+            const map = {
+              January: "1月",
+              February: "2月",
+              March: "3月",
+              April: "4月",
+              May: "5月",
+              June: "6月",
+              July: "7月",
+              August: "8月",
+              September: "9月",
+              October: "10月",
+              November: "11月",
+              December: "12月",
+            };
+            return map[mon] + day + "日";
+          },
+        ],
       ],
       selector: [],
       title: {
