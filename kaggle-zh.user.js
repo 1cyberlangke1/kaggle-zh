@@ -1265,6 +1265,42 @@
 
         // ===== 拆分节点词条：React 把 "0 Active Events" 拆成 "0" + "Active Events"（Playwright 实测）=====
         "Active Events": "进行中的事件",
+
+        // ===== /cookies Cookie 政策页 GUI 描述（Playwright 实测残留）=====
+        "Another feature of Google Chrome is its": "Google Chrome 的另一个特性是它的",
+        "Category of Use": "使用类别",
+        "How Kaggle Uses Cookies": "Kaggle 如何使用 Cookie",
+        "Learn more about Google Analytics cookies and privacy information": "了解有关 Google Analytics Cookie 和隐私信息的更多内容",
+        "Some people prefer not to allow cookies, which is why most browsers give you the ability to manage cookies to suit you.": "有些人不希望允许 Cookie，这也是大多数浏览器允许你按需管理 Cookie 的原因。",
+        "We use cookies for many purposes. For example, we use cookies to ensure proper navigation between pages on kaggle.com. Our": "我们将 Cookie 用于多种用途。例如，我们使用 Cookie 确保 kaggle.com 页面之间的正常导航。我们的",
+        "We use security cookies to authenticate users, prevent fraudulent use of login credentials, and protect user data from unauthorized parties.": "我们使用安全 Cookie 来验证用户身份、防止登录凭据被欺诈使用，并保护用户数据免受未经授权的访问。",
+        "We use various domains to set cookies used by Kaggle, including the following domains:": "我们使用多个域名来设置 Kaggle 使用的 Cookie，包括以下域名：",
+        "explains how we protect your privacy in our use of cookies and other information.": "说明我们如何在使用 Cookie 和其他信息时保护你的隐私。",
+        "incognito mode": "无痕模式",
+        "instructions for managing cookies in Chrome": "在 Chrome 中管理 Cookie 的说明",
+
+        // ===== /blog 博客页 GUI 描述（Playwright 实测残留）=====
+        "23 Comments": "23 条评论",
+        "4 appreciation comments": "4 条赞赏评论",
+        "Introducing the Benchmarks Resource Grant Program": "推出基准测试资源资助计划",
+        "The Benchmarks Grant Program": "基准测试资助计划",
+        "The Power of the Kaggle Benchmarks SDK": "Kaggle 基准测试 SDK 的强大功能",
+        "Looking to Host a Competition Instead?": "想举办比赛吗？",
+        "Benchmarks Resource Grant Application Form": "基准测试资源资助申请表",
+        "Competition Grants Application Form": "比赛资助申请表",
+        "Have questions? Explore Kaggle Benchmarks at": "有疑问？在以下位置探索 Kaggle 基准测试",
+        "Previous examples include": "之前的示例包括",
+        "👉 Apply Here:": "👉 在此申请：",
+        "👉 Apply here:": "👉 在此申请：",
+
+        // ===== /models/keras/gemma 模型页 GUI 描述（Playwright 实测残留）=====
+        "Gemma API Documentation": "Gemma API 文档",
+        "Gemma Quickstart Notebook": "Gemma 快速入门笔记本",
+        "Keras Getting Started": "Keras 入门",
+        "KerasHub Beginner Guide": "KerasHub 初学者指南",
+        "KerasHub Model Publishing Guide": "KerasHub 模型发布指南",
+        "Preset name": "预设名称",
+        "Apache 2 License": "Apache 2.0 许可证",
       },
             regexp: [
         // 动态时间：X ago / X to go / 缩写时间
