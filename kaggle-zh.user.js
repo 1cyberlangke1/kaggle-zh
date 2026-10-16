@@ -374,6 +374,23 @@
         "Bonus Lesson": "额外课程",
         "This Notebook has been released under the": "本笔记本已发布在以下许可下",
         "open source license.": "开源许可下。",
+        "Copy & edit notebook": "复制并编辑笔记本",
+        "View copies (": "查看副本 (",
+        "View versions": "查看版本",
+        "Copy API command": "复制 API 命令",
+        "Open in Colab": "在 Colab 中打开",
+        "Unfollow notebook": "取消关注笔记本",
+        "Follow comments": "关注评论",
+        "Download code": "下载代码",
+        "Import new version": "导入新版本",
+        "Delete Notebook": "删除笔记本",
+        "Download Logs": "下载日志",
+        Environment: "环境",
+        Accelerator: "加速器",
+        "Latest Container Image": "最新容器镜像",
+        Time: "时间",
+        "Log Message": "日志信息",
+
         // 公开个人主页
         Awards: "奖项",
         Badges: "徽章",
@@ -1991,6 +2008,7 @@
         [/^Part (\d+): (.+)$/, "第 $1 部分：$2"],
         // 侧边栏配额动态
         [/^(\d+)h available of (\d+)h$/, "$1 小时可用，共 $2 小时"],
+        [/^(\d+)h (\d+)m available of (\d+)h$/, "共 $3 小时，剩余 $1 小时 $2 分钟"],
         [/^Daily: \$([\d.]+) available of \$([\d.]+)$/, "每日：$1 可用，共 $2"],
         [/^Monthly: \$([\d.]+) available of \$([\d.]+)$/, "每月：$1 可用，共 $2"],
         [/^Loaded (\d+) featured challenges$/, "已加载 $1 个精选挑战"],
@@ -2009,6 +2027,7 @@
         // 动态等级进度：百分比 + to + 等级词
         [/^(\d+)% to (.+)$/, "$1% 至 $2"],
         // 动态笔记本 @ 提及
+        [/^Successfully ran in ([\d.]+)s$/, "成功运行，耗时 $1 秒"],
         [/^notebook, @(.+)!$/, "笔记本，@$1！"],
         // 动态 tooltip 时间戳：Thu Aug 27 2026 08:49:55 GMT+0800 (中国标准时间)
         [
