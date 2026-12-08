@@ -86,6 +86,7 @@
       static: {
         // 导航栏 & 页头
         Home: "首页",
+        Login: "登录",
         Competitions: "比赛",
         competitions: "比赛",
         Competition: "比赛",
@@ -186,6 +187,8 @@
         "Submit Prediction": "提交预测",
         "Submit Predictions": "提交预测",
         "Submit Notebook": "提交笔记本",
+        "Stop Session": "停止会话",
+        "Open Logs in Viewer": "在查看器中打开日志",
         Edit: "编辑",
         Delete: "删除",
         Save: "保存",
@@ -212,6 +215,9 @@
         Confirm: "确认",
         "Skip to": "跳转到",
         "Kaggle Benchmarks": "Kaggle 基准测试",
+        "You're on a roll! Jump back in, or start something new.":
+          "你势头正猛！继续之前的，或开启新的内容吧。",
+        "a new record!": "一个新记录！",
 
         // 比赛详情页
         "Join Competition": "加入比赛",
@@ -571,6 +577,7 @@
         Customers: "客户",
         Careers: "招聘",
         Press: "媒体",
+        Event: "事件",
 
         // 登录后个人中心/工作台
         "Your Profile": "你的个人资料",
@@ -750,6 +757,7 @@
         "Usability Rating:": "可用性评分：",
         Usability: "可用性",
         Type: "类型",
+        Queued: "排队中",
         Generate: "生成",
         "Approachable ML fundamentals": "易懂的机器学习基础",
         "Kaggle's ecosystem": "Kaggle 生态",
@@ -775,6 +783,11 @@
         "or explore discussions on": "或在以下板块探索讨论",
         "Follow our guide to make your first submission to the": "按照我们的指南完成你的首次提交到",
         "AI Benchmark Sandbox: Discover What Works": "AI 基准沙盒：发现有效方法",
+        "Ready to scale this? ": "准备好扩大这个的规模了吗？",
+        "Transform this sandbox into a repeatable, automated Benchmark, with hundreds of other Kagglers’ tasks at your fingertips.":
+          "把这个沙盒转变为一个可重复、自动化的基准测试，让数百个其他 Kagglers 的任务触手可及。",
+        "Create Benchmark Task": "创建基准测试任务",
+
         // 通用界面 / 按钮 / 状态（全页面扫描补充）
         Task: "任务",
         Tasks: "任务",
